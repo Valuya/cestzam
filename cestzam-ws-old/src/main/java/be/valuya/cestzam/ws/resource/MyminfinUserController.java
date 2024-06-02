@@ -12,10 +12,10 @@ import be.valuya.cestzam.ws.converter.MyminfinUserConverter;
 import be.valuya.cestzam.ws.converter.CestzamConverterService;
 import be.valuya.cestzam.ws.util.ConfigParam;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
-import javax.ws.rs.BeanParam;
-import javax.ws.rs.ServiceUnavailableException;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.BeanParam;
+import jakarta.ws.rs.ServiceUnavailableException;
 import java.io.IOException;
 import java.util.Optional;
 

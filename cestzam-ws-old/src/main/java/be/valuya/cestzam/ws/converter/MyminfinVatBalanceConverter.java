@@ -3,7 +3,7 @@ package be.valuya.cestzam.ws.converter;
 import be.valuya.cestzam.api.model.myminfin.vatbalance.MyminfinCurrentVatBalance;
 import be.valuya.cestzam.client.myminfin.rest.vatbalance.CurrentVatBalance;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 public class MyminfinVatBalanceConverter {

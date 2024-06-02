@@ -3,7 +3,7 @@ package be.valuya.cestzam.ws.converter;
 import be.valuya.cestzam.client.cookie.CestzamCookies;
 import be.valuya.cestzam.client.czam.CestzamLoginContext;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 import java.net.URI;
 
 @ApplicationScoped

@@ -6,9 +6,9 @@ import be.valuya.cestzam.client.request.CestzamRequestService;
 import be.valuya.cestzam.ws.health.CestzamHealthService;
 import be.valuya.cestzam.ws.util.ConfigParam;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
-import javax.ws.rs.BeanParam;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.BeanParam;
 import java.io.IOException;
 import java.util.Optional;
 

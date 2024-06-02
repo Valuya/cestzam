@@ -3,7 +3,7 @@ package be.valuya.cestzam.ws.util;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.ws.rs.QueryParam;
+import jakarta.ws.rs.QueryParam;
 
 @Getter
 @Setter

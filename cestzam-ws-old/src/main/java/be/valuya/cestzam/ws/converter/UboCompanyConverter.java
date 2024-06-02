@@ -3,7 +3,7 @@ package be.valuya.cestzam.ws.converter;
 import be.valuya.cestzam.api.model.myminfin.ubo.UboCompany;
 import be.valuya.cestzam.client.myminfin.rest.ubo.Company;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 import java.util.Optional;
 
 @ApplicationScoped

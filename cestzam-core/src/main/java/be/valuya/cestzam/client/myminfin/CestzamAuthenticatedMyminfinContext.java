@@ -1,7 +1,7 @@
 package be.valuya.cestzam.client.myminfin;
 
+import be.valuya.cestzam.core.auth.CzamCitizenInfo;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
-import be.valuya.cestzam.client.czam.CzamCitizenInfo;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;

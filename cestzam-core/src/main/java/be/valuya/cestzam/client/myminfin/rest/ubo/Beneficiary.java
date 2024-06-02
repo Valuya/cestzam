@@ -4,7 +4,7 @@ import be.valuya.cestzam.client.response.UboDateDeserializer;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.json.bind.annotation.JsonbTypeDeserializer;
+import jakarta.json.bind.annotation.JsonbTypeDeserializer;
 import java.time.LocalDate;
 import java.util.List;
 

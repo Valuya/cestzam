@@ -4,7 +4,7 @@ import be.valuya.cestzam.core.auth.CestzamAuthHandler;
 import be.valuya.cestzam.core.session.CestzamSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 public class ItsmeSessionHandler implements CestzamAuthHandler {

@@ -13,8 +13,8 @@ import be.valuya.cestzam.client.myminfin.rest.ubo.Country;
 import be.valuya.cestzam.client.myminfin.rest.ubo.Document;
 import be.valuya.cestzam.client.myminfin.rest.ubo.DocumentType;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;

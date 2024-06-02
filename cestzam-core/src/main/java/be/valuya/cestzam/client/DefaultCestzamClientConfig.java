@@ -4,8 +4,8 @@ import be.valuya.cestzam.api.Cestzam;
 import lombok.Getter;
 import org.eclipse.microprofile.config.Config;
 
-import javax.enterprise.inject.Instance;
-import javax.inject.Inject;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 import java.util.Optional;
 import java.util.concurrent.Executor;
 

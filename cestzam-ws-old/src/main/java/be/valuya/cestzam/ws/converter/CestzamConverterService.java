@@ -6,8 +6,8 @@ import be.valuya.cestzam.client.czam.CzamCitizenInfo;
 import be.valuya.cestzam.client.czam.CestzamLoginContext;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.json.bind.JsonbBuilder;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.json.bind.JsonbBuilder;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 

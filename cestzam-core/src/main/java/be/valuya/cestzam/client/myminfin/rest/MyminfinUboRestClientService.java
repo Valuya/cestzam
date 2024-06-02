@@ -18,8 +18,8 @@ import be.valuya.cestzam.client.myminfin.rest.ubo.UserInfo;
 import be.valuya.cestzam.client.request.CestzamRequestService;
 import be.valuya.cestzam.client.response.CestzamResponseService;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.net.http.HttpClient;

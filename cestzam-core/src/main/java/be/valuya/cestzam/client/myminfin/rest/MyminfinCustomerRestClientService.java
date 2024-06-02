@@ -1,17 +1,17 @@
 package be.valuya.cestzam.client.myminfin.rest;
 
 import be.valuya.cestzam.client.CestzamClientService;
-import be.valuya.cestzam.core.session.cookie.CestzamCookies;
-import be.valuya.cestzam.client.czam.CzamCitizenInfo;
 import be.valuya.cestzam.client.debug.CestzamDebugService;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;
 import be.valuya.cestzam.client.myminfin.rest.mandate.ApplicationMandate;
 import be.valuya.cestzam.client.request.CestzamRequestService;
 import be.valuya.cestzam.client.response.CestzamResponseService;
+import be.valuya.cestzam.core.auth.CzamCitizenInfo;
+import be.valuya.cestzam.core.session.cookie.CestzamCookies;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
 import java.lang.reflect.Type;
 import java.net.http.HttpClient;
 import java.net.http.HttpResponse;

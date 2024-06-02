@@ -19,10 +19,10 @@ import be.valuya.cestzam.ws.converter.GenericCestzamContext;
 import be.valuya.cestzam.ws.converter.CestzamConverterService;
 import be.valuya.cestzam.ws.converter.CestzamLoginContextConverter;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
-import javax.ws.rs.BadRequestException;
-import javax.ws.rs.ServiceUnavailableException;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.BadRequestException;
+import jakarta.ws.rs.ServiceUnavailableException;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Map;

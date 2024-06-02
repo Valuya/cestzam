@@ -4,7 +4,7 @@ import be.valuya.cestzam.api.model.myminfin.user.MyminfinUser;
 import be.valuya.cestzam.api.model.myminfin.user.MyminfinUserType;
 import be.valuya.cestzam.client.myminfin.rest.UserData;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 public class MyminfinUserConverter {

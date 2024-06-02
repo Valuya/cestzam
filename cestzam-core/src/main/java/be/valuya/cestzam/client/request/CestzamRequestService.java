@@ -3,11 +3,11 @@ package be.valuya.cestzam.client.request;
 import be.valuya.cestzam.client.CestzamClientConfig;
 import be.valuya.cestzam.client.debug.CestzamDebugService;
 
-import javax.annotation.PostConstruct;
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
-import javax.json.bind.Jsonb;
-import javax.json.bind.JsonbBuilder;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.json.bind.Jsonb;
+import jakarta.json.bind.JsonbBuilder;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URLEncoder;

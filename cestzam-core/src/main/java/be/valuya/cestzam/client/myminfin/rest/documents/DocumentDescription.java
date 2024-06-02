@@ -4,7 +4,7 @@ import be.valuya.cestzam.client.myminfin.rest.MyminfinRestConstants;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.json.bind.annotation.JsonbDateFormat;
+import jakarta.json.bind.annotation.JsonbDateFormat;
 import java.time.Instant;
 import java.util.List;
 

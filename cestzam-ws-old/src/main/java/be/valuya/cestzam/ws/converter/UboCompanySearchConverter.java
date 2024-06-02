@@ -7,8 +7,8 @@ import be.valuya.cestzam.client.myminfin.rest.ubo.CompaniesSearchRequest;
 import be.valuya.cestzam.client.myminfin.rest.ubo.CompaniesSearchResults;
 import be.valuya.cestzam.client.myminfin.rest.ubo.Company;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

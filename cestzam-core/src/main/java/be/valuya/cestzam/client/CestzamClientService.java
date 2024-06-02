@@ -3,8 +3,8 @@ package be.valuya.cestzam.client;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import be.valuya.cestzam.core.session.cookie.SimpleHttpCookie;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.net.CookieHandler;
 import java.net.CookieManager;
 import java.net.CookiePolicy;

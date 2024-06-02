@@ -4,7 +4,7 @@ import be.valuya.cestzam.api.model.myminfin.mandate.MyMinfinMandate;
 import be.valuya.cestzam.client.myminfin.rest.mandate.ApplicationMandate;
 import be.valuya.cestzam.client.myminfin.rest.mandate.Mandate;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 public class MyminfinMandateConverter {

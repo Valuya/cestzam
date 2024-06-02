@@ -8,7 +8,7 @@ import be.valuya.cestzam.client.myminfin.rest.documents.DocumentDescription;
 import be.valuya.cestzam.client.myminfin.rest.documents.DocumentKey;
 import be.valuya.cestzam.client.myminfin.rest.documents.DocumentProviderGroup;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.List;
