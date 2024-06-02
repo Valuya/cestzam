@@ -1,6 +1,6 @@
 package be.valuya.cestzam.core.service.myminfin;
 
-import be.valuya.cestzam.client.czam.CzamCitizenInfo;
+import be.valuya.cestzam.core.auth.CzamCitizenInfo;
 import be.valuya.cestzam.core.service.ServiceProviderSession;
 import lombok.Getter;
 

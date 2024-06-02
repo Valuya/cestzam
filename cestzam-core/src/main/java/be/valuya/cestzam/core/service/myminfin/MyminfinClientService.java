@@ -1,16 +1,16 @@
 package be.valuya.cestzam.core.service.myminfin;
 
 import be.valuya.cestzam.client.CestzamClientService;
-import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import be.valuya.cestzam.client.debug.CestzamDebugService;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;
 import be.valuya.cestzam.client.myminfin.rest.MyminfinRestClientService;
 import be.valuya.cestzam.client.request.CestzamRequestService;
 import be.valuya.cestzam.client.response.CestzamResponseService;
+import be.valuya.cestzam.core.session.cookie.CestzamCookies;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpResponse;
@@ -27,15 +27,15 @@ public class MyminfinClientService {
     private static final String FEDIAM_MYMINFIN_ORIGIN = "https://fediam.minfin.fgov.be";
 
     @Inject
-    private CestzamClientService cestzamClientService;
+    CestzamClientService cestzamClientService;
     @Inject
-    private CestzamDebugService cestzamDebugService;
+    CestzamDebugService cestzamDebugService;
     @Inject
-    private CestzamRequestService cestzamRequestService;
+    CestzamRequestService cestzamRequestService;
     @Inject
-    private CestzamResponseService cestzamResponseService;
+    CestzamResponseService cestzamResponseService;
     @Inject
-    private MyminfinRestClientService restClientService;
+    MyminfinRestClientService restClientService;
 
     private CestzamAuthenticatedMyminfinContext handleCCFF(HttpClient client, HttpResponse<String> loginResponse, Optional<String> requestedVatNumberOptional) throws CestzamClientError {
         String dom = loginResponse.body();

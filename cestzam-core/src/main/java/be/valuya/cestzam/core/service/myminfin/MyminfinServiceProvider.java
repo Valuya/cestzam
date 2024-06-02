@@ -6,9 +6,9 @@ import be.valuya.cestzam.client.myminfin.rest.UserData;
 import be.valuya.cestzam.core.service.CestzamServiceProvider;
 import be.valuya.cestzam.core.session.CestzamSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
-import javax.enterprise.context.ApplicationScoped;
-import javax.inject.Inject;
 import java.util.Locale;
 
 @ApplicationScoped

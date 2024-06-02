@@ -3,42 +3,39 @@ package be.valuya.cestzam.core;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.core.auth.CestzamAuthService;
 import be.valuya.cestzam.core.auth.emailcode.EmailCodeSession;
-import be.valuya.cestzam.core.auth.emailcode.EmailCodeSessionStatus;
 import be.valuya.cestzam.core.auth.itsme.ItsmeAuthSession;
-import be.valuya.cestzam.core.auth.itsme.ItsmeAuthSessionStatus;
 import be.valuya.cestzam.core.error.CestzamServerError;
 import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
 import be.valuya.cestzam.core.service.myminfin.MyminfinSession;
 import be.valuya.cestzam.core.service.myminfin.MyminfinSessionStatus;
 import be.valuya.cestzam.core.session.CestzamSession;
-import be.valuya.cestzam.mock.CdiExtension;
+import io.quarkus.test.junit.QuarkusTest;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import javax.inject.Inject;
 import java.util.Locale;
 
-@ExtendWith(CdiExtension.class) // Runs the test with CDI-Unit
+@QuarkusTest
 public class LoginMyMinfinTest {
 
     @Inject
-    private MyminfinServiceProvider myminfinServiceProvider;
+    MyminfinServiceProvider myminfinServiceProvider;
     @Inject
-    private CestzamAuthService authService;
+    CestzamAuthService authService;
     @Inject
     @ConfigProperty(name = "be.valuya.cestzam.test.itsme.phoneNumber")
-    private String testItsmePhoneNumber;
+    String testItsmePhoneNumber;
     @Inject
     @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.username")
-    private String testEmaiLCodeUsername;
+    String testEmaiLCodeUsername;
     @Inject
     @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.password")
-    private String testEmaiLCodePassword;
+    String testEmaiLCodePassword;
     @Inject
     @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.email")
-    private String testEmaiLCodeEmail;
+    String testEmaiLCodeEmail;
 
 
     @Test
@@ -70,7 +67,7 @@ public class LoginMyMinfinTest {
         Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
         authSession = (ItsmeAuthSession) cestzamSession.getAuthSession();
-        Assertions.assertEquals(ItsmeAuthSessionStatus.POKA_YOKA_CHALLENGE_REQUEST, authSession.getStatus());
+        Assertions.assertInstanceOf(ItsmeAuthSession.PokaYokaChallengeRequest.class, authSession);
         ItsmeAuthSession.PokaYokaChallengeRequest pokaYokaChallengeRequest = (ItsmeAuthSession.PokaYokaChallengeRequest) authSession;
         String pokaYokaImageUrl = pokaYokaChallengeRequest.getPokaYokaImageUrl();
         System.out.println("""
@@ -91,21 +88,24 @@ public class LoginMyMinfinTest {
             Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
             authSession = (ItsmeAuthSession) cestzamSession.getAuthSession();
-            switch (authSession.getStatus()) {
-                case POKA_YOKA_CHALLENGE_REQUEST -> {
+            switch (authSession) {
+                case ItsmeAuthSession.PokaYokaChallengeRequest _1 -> {
                     continue;
                 }
-                case AUTHENTICATED -> {
+                case ItsmeAuthSession.Authenticated _2 -> {
                     break;
                 }
-                case EXPIRED -> {
+                case ItsmeAuthSession.Expired _3 -> {
                     throw new AssertionError("Auth expired");
                 }
-                case ERRORED -> {
+                case ItsmeAuthSession.Errored _4 -> {
                     throw new AssertionError("Auth errored: %s".formatted(((ItsmeAuthSession.Errored) authSession).getReason()));
                 }
+                case ItsmeAuthSession.New aNew -> {
+                    throw new AssertionError("Invalid session state");
+                }
             }
-        } while (authSession.getStatus() != ItsmeAuthSessionStatus.AUTHENTICATED);
+        } while (!(authSession instanceof ItsmeAuthSession.Authenticated));
 
         ItsmeAuthSession.Authenticated authenticatedSessions = (ItsmeAuthSession.Authenticated) authSession;
         Assertions.assertNotNull(authenticatedSessions);
@@ -140,7 +140,7 @@ public class LoginMyMinfinTest {
         Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
         authSession = (EmailCodeSession) cestzamSession.getAuthSession();
-        Assertions.assertEquals(EmailCodeSessionStatus.CODE_REQUEST, authSession.getStatus());
+        Assertions.assertInstanceOf(EmailCodeSession.CodeRequest.class, authSession);
         EmailCodeSession.CodeRequest codeRequestSession = (EmailCodeSession.CodeRequest) authSession;
         String email = codeRequestSession.getEmail();
         System.out.println("""
@@ -160,21 +160,28 @@ public class LoginMyMinfinTest {
             Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
             authSession = (EmailCodeSession) cestzamSession.getAuthSession();
-            switch (authSession.getStatus()) {
-                case CODE_REQUEST -> {
+            switch (authSession) {
+                case EmailCodeSession.CodeRequest _1 -> {
                     continue;
                 }
-                case AUTHENTICATED -> {
+                case EmailCodeSession.Authenticated _2 -> {
                     break;
                 }
-                case EXPIRED -> {
+                case EmailCodeSession.Expired _3 -> {
                     throw new AssertionError("Auth expired");
                 }
-                case ERRORED -> {
+                case EmailCodeSession.Errored _4 -> {
                     throw new AssertionError("Auth errored: %s".formatted(((EmailCodeSession.Errored) authSession).getReason()));
                 }
+                case EmailCodeSession.New aNew -> {
+                    throw new AssertionError("Invalid session state");
+                }
+                case EmailCodeSession.CodeResponse codeResponse -> {
+                    throw new AssertionError("Invalid session state");
+                }
             }
-        } while (authSession.getStatus() != EmailCodeSessionStatus.AUTHENTICATED);
+        } while (!(authSession instanceof EmailCodeSession.Authenticated));
+
 
         EmailCodeSession.Authenticated authenticatedSessions = (EmailCodeSession.Authenticated) authSession;
         Assertions.assertNotNull(authenticatedSessions);

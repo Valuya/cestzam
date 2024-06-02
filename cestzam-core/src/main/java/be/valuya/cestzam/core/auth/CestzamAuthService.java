@@ -3,11 +3,11 @@ package be.valuya.cestzam.core.auth;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.core.error.CestzamServerError;
 import be.valuya.cestzam.core.session.CestzamSession;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 
 import javax.annotation.PostConstruct;
-import javax.enterprise.context.ApplicationScoped;
-import javax.enterprise.inject.Instance;
-import javax.inject.Inject;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 public class CestzamAuthService {
 
     @Inject
-    private Instance<CestzamAuthHandler> authHandlers;
+    Instance<CestzamAuthHandler> authHandlers;
     private Map<String, CestzamAuthHandler> handlersMap;
 
     @PostConstruct
