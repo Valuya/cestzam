@@ -2,12 +2,13 @@ package be.valuya.cestzam.client.debug;
 
 import be.valuya.cestzam.client.CestzamClientConfig;
 import io.opentracing.Scope;
+import io.opentracing.Span;
 import io.opentracing.Tracer;
 import io.opentracing.tag.Tags;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
@@ -98,17 +99,20 @@ public class CestzamDebugService {
         URI uri = request.uri();
         String method = request.method();
 
-        Tracer.SpanBuilder spanBuilder = tracer.buildSpan(method + " " + uri.getHost())
+        Span span = tracer.buildSpan(method + " " + uri.getHost())
                 .withTag(Tags.SPAN_KIND.getKey(), Tags.SPAN_KIND_CLIENT)
                 .withTag(Tags.HTTP_METHOD.getKey(), method)
                 .withTag(Tags.HTTP_URL.getKey(), uri.toASCIIString())
                 .withTag(Tags.COMPONENT.getKey(), "cestzam-client")
                 .withTag(Tags.PEER_HOSTNAME.getKey(), uri.getHost())
-                .withTag("cestzam.debug", debugTag);
-        try (Scope spanScope = spanBuilder.startActive(true)) {
+                .withTag("cestzam.debug", debugTag)
+                .start();
+
+
+        try (Scope scope = tracer.activateSpan(span)) {
             HttpResponse<T> httpResponse = response.get();
             int statusCode = httpResponse.statusCode();
-            spanScope.span().setTag(Tags.HTTP_STATUS.getKey(), statusCode);
+            span.setTag(Tags.HTTP_STATUS.getKey(), statusCode);
             return httpResponse;
         }
     }

@@ -1,15 +1,13 @@
 package be.valuya.cestzam.api.csam;
 
-import be.valuya.cestzam.api.util.Headers;
-import org.eclipse.microprofile.openapi.annotations.parameters.RequestBody;
-import org.eclipse.microprofile.openapi.annotations.tags.Tag;
-
 import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import org.eclipse.microprofile.openapi.annotations.parameters.RequestBody;
+import org.eclipse.microprofile.openapi.annotations.tags.Tag;
+
 import java.io.Closeable;
 
 @Tag(name = "csam")
@@ -21,20 +19,15 @@ public interface ItsmeResource extends Closeable {
     @POST
     @Path("")
     ItsmeSession startItsmeSession(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId,
             @RequestBody ItsmeSessionInit itsmeSessionInit
     );
 
     @POST
     @Path("wait")
-    ItsmeSession waitItsmeSessionCompletion(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId
-    );
+    ItsmeSession waitItsmeSessionCompletion();
 
     @POST
     @Path("check")
-    ItsmeSession checkItsmeSessionCompletion(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId
-    );
+    ItsmeSession checkItsmeSessionCompletion();
 
 }

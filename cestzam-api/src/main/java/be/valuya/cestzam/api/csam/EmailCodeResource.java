@@ -1,6 +1,6 @@
 package be.valuya.cestzam.api.csam;
 
-import be.valuya.cestzam.api.util.Headers;
+import be.valuya.cestzam.api.util.CestzamHeaders;
 import org.eclipse.microprofile.openapi.annotations.parameters.RequestBody;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
@@ -21,27 +21,27 @@ public interface EmailCodeResource extends Closeable {
     @POST
     @Path("")
     EmailCodeSession startEmailCodeSession(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId,
+            @HeaderParam(CestzamHeaders.HEADER_SESSION_ID) String sessionId,
             @RequestBody EmailCodeSessionInit emailCodeSessionInit
     );
 
     @POST
     @Path("/code")
     EmailCodeSession submitEmailCode(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId,
+            @HeaderParam(CestzamHeaders.HEADER_SESSION_ID) String sessionId,
             @RequestBody EmailCodeSessionChallengeResponse challengeResponse
     );
 
     @POST
     @Path("wait")
     EmailCodeSession waitEmailCodeSessionCompletion(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId
+            @HeaderParam(CestzamHeaders.HEADER_SESSION_ID) String sessionId
     );
 
     @POST
     @Path("check")
     EmailCodeSession checkEmailCodeSessionCompletion(
-            @HeaderParam(Headers.HEADER_SESSION_ID) String sessionId
+            @HeaderParam(CestzamHeaders.HEADER_SESSION_ID) String sessionId
     );
 
 }

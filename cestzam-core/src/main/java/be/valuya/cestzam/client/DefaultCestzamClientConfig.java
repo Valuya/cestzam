@@ -1,23 +1,18 @@
 package be.valuya.cestzam.client;
 
-import be.valuya.cestzam.api.Cestzam;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import lombok.Getter;
 import org.eclipse.microprofile.config.Config;
 
-import jakarta.enterprise.inject.Instance;
-import jakarta.inject.Inject;
 import java.util.Optional;
-import java.util.concurrent.Executor;
 
+@ApplicationScoped
 @Getter
 public class DefaultCestzamClientConfig implements CestzamClientConfig {
 
     @Inject
-    private Config config;
-    @Inject
-    @Cestzam
-    protected Instance<Executor> cestzamClientExecutorInstance;
-
+    Config config;
 
     public Long getClientTimeoutSeconds() {
         return config.getOptionalValue("be.valuya.cestzam.client.timeout", Long.class)
@@ -48,7 +43,4 @@ public class DefaultCestzamClientConfig implements CestzamClientConfig {
         return config.getOptionalValue("be.valuya.cestzam.client.debug.outputPath", String.class);
     }
 
-    public Instance<Executor> getCestzamClientExecutorInstance() {
-        return cestzamClientExecutorInstance;
-    }
 }

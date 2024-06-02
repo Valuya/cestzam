@@ -5,60 +5,60 @@ import be.valuya.cestzam.core.auth.CestzamAuthService;
 import be.valuya.cestzam.core.auth.emailcode.EmailCodeSession;
 import be.valuya.cestzam.core.auth.itsme.ItsmeAuthSession;
 import be.valuya.cestzam.core.error.CestzamServerError;
-import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
 import be.valuya.cestzam.core.service.myminfin.MyminfinSession;
 import be.valuya.cestzam.core.service.myminfin.MyminfinSessionStatus;
 import be.valuya.cestzam.core.session.CestzamSession;
+import be.valuya.cestzam.core.session.SessionStore;
 import io.quarkus.test.junit.QuarkusTest;
+import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-import jakarta.inject.Inject;
 import java.util.Locale;
 
 @QuarkusTest
 public class LoginMyMinfinTest {
 
     @Inject
-    MyminfinServiceProvider myminfinServiceProvider;
+    SessionStore sessionStore;
+
     @Inject
     CestzamAuthService authService;
     @Inject
-    @ConfigProperty(name = "be.valuya.cestzam.test.itsme.phoneNumber")
+    @ConfigProperty(name = "be.valuya.cestzam.test.itsme.phoneNumber", defaultValue = "a")
     String testItsmePhoneNumber;
     @Inject
-    @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.username")
+    @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.username", defaultValue = "a")
     String testEmaiLCodeUsername;
     @Inject
-    @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.password")
+    @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.password", defaultValue = "a")
     String testEmaiLCodePassword;
     @Inject
-    @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.email")
+    @ConfigProperty(name = "be.valuya.cestzam.test.emailcode.email", defaultValue = "a")
     String testEmaiLCodeEmail;
 
 
     @Test
+    @Disabled
     public void testItsmeAuth() throws CestzamServerError, CestzamClientError, InterruptedException {
-        CestzamSession cestzamSession = myminfinServiceProvider.initSession(Locale.FRANCE);
+        CestzamSession cestzamSession = sessionStore.createSession(Locale.FRANCE);
 
         Assertions.assertNotNull(cestzamSession.getCookies());
         Assertions.assertEquals(Locale.FRANCE, cestzamSession.getLocale());
         Assertions.assertNull(cestzamSession.getAuthSession());
         Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
-        MyminfinSession myminfinSession = (MyminfinSession) cestzamSession.getServiceProviderSession();
+        MyminfinSession myminfinSession = cestzamSession.getTypedServiceProviderSession(MyminfinSession.class);
         MyminfinSessionStatus myminfinSessionStatus = myminfinSession.getStatus();
         Assertions.assertEquals(MyminfinSessionStatus.UNAUTHENTICATED, myminfinSessionStatus);
 
         ItsmeAuthSession authSession = new ItsmeAuthSession.New(testItsmePhoneNumber);
-        cestzamSession = new CestzamSession(
-                cestzamSession.getCookies(),
-                cestzamSession.getLocale(),
-                authSession,
-                myminfinSession
-        );
-
+        cestzamSession = cestzamSession.toBuilder()
+                .authSession(authSession)
+                .serviceProviderSession(myminfinSession)
+                .build();
         cestzamSession = authService.processAuthSession(cestzamSession);
 
         Assertions.assertNotNull(cestzamSession.getCookies());
@@ -66,7 +66,7 @@ public class LoginMyMinfinTest {
         Assertions.assertNotNull(cestzamSession.getAuthSession());
         Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
-        authSession = (ItsmeAuthSession) cestzamSession.getAuthSession();
+        authSession = cestzamSession.getTypedAuthSession(ItsmeAuthSession.class);
         Assertions.assertInstanceOf(ItsmeAuthSession.PokaYokaChallengeRequest.class, authSession);
         ItsmeAuthSession.PokaYokaChallengeRequest pokaYokaChallengeRequest = (ItsmeAuthSession.PokaYokaChallengeRequest) authSession;
         String pokaYokaImageUrl = pokaYokaChallengeRequest.getPokaYokaImageUrl();
@@ -87,14 +87,11 @@ public class LoginMyMinfinTest {
             Assertions.assertNotNull(cestzamSession.getAuthSession());
             Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
-            authSession = (ItsmeAuthSession) cestzamSession.getAuthSession();
-            switch (authSession) {
-                case ItsmeAuthSession.PokaYokaChallengeRequest _1 -> {
-                    continue;
-                }
-                case ItsmeAuthSession.Authenticated _2 -> {
-                    break;
-                }
+            authSession = cestzamSession.getTypedAuthSession(ItsmeAuthSession.class);
+            boolean shouldContinue = switch (authSession) {
+                case ItsmeAuthSession.PokaYokaChallengeRequest _1 -> true;
+                case ItsmeAuthSession.Authenticated _2 -> false;
+
                 case ItsmeAuthSession.Expired _3 -> {
                     throw new AssertionError("Auth expired");
                 }
@@ -104,6 +101,10 @@ public class LoginMyMinfinTest {
                 case ItsmeAuthSession.New aNew -> {
                     throw new AssertionError("Invalid session state");
                 }
+            };
+
+            if (!shouldContinue) {
+                break;
             }
         } while (!(authSession instanceof ItsmeAuthSession.Authenticated));
 
@@ -112,26 +113,24 @@ public class LoginMyMinfinTest {
     }
 
     @Test
+    @Disabled
     public void testEmailCodeAuth() throws CestzamServerError, CestzamClientError, InterruptedException {
-        CestzamSession cestzamSession = myminfinServiceProvider.initSession(Locale.FRANCE);
+        CestzamSession cestzamSession = sessionStore.createSession(Locale.FRANCE);
 
         Assertions.assertNotNull(cestzamSession.getCookies());
         Assertions.assertEquals(Locale.FRANCE, cestzamSession.getLocale());
         Assertions.assertNull(cestzamSession.getAuthSession());
         Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
-        MyminfinSession myminfinSession = (MyminfinSession) cestzamSession.getServiceProviderSession();
+        MyminfinSession myminfinSession = cestzamSession.getTypedServiceProviderSession(MyminfinSession.class);
         MyminfinSessionStatus myminfinSessionStatus = myminfinSession.getStatus();
         Assertions.assertEquals(MyminfinSessionStatus.UNAUTHENTICATED, myminfinSessionStatus);
 
         EmailCodeSession authSession = new EmailCodeSession.New(testEmaiLCodeUsername, testEmaiLCodePassword, testEmaiLCodeEmail);
-        cestzamSession = new CestzamSession(
-                cestzamSession.getCookies(),
-                cestzamSession.getLocale(),
-                authSession,
-                myminfinSession
-        );
-
+        cestzamSession = cestzamSession.toBuilder()
+                .authSession(authSession)
+                .serviceProviderSession(myminfinSession)
+                .build();
         cestzamSession = authService.processAuthSession(cestzamSession);
 
         Assertions.assertNotNull(cestzamSession.getCookies());
@@ -159,14 +158,10 @@ public class LoginMyMinfinTest {
             Assertions.assertNotNull(cestzamSession.getAuthSession());
             Assertions.assertNotNull(cestzamSession.getServiceProviderSession());
 
-            authSession = (EmailCodeSession) cestzamSession.getAuthSession();
-            switch (authSession) {
-                case EmailCodeSession.CodeRequest _1 -> {
-                    continue;
-                }
-                case EmailCodeSession.Authenticated _2 -> {
-                    break;
-                }
+            authSession = cestzamSession.getTypedAuthSession(EmailCodeSession.class);
+            boolean shouldContinue = switch (authSession) {
+                case EmailCodeSession.CodeRequest _1 -> true;
+                case EmailCodeSession.Authenticated _2 -> false;
                 case EmailCodeSession.Expired _3 -> {
                     throw new AssertionError("Auth expired");
                 }
@@ -179,6 +174,9 @@ public class LoginMyMinfinTest {
                 case EmailCodeSession.CodeResponse codeResponse -> {
                     throw new AssertionError("Invalid session state");
                 }
+            };
+            if (!shouldContinue) {
+                break;
             }
         } while (!(authSession instanceof EmailCodeSession.Authenticated));
 

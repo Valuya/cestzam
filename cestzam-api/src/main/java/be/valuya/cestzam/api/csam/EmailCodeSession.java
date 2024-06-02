@@ -1,10 +1,11 @@
 package be.valuya.cestzam.api.csam;
 
-import be.valuya.cestzam.api.model.CestzamSession;
 
 import java.time.Instant;
 
-public class EmailCodeSession extends CestzamSession {
+public class EmailCodeSession {
+
+    private String sessionId;
 
     private Instant expireTime;
     private String email;

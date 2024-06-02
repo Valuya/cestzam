@@ -2,12 +2,12 @@ package be.valuya.cestzam.client.request;
 
 import be.valuya.cestzam.client.CestzamClientConfig;
 import be.valuya.cestzam.client.debug.CestzamDebugService;
-
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
+
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -25,9 +25,9 @@ import java.util.stream.Collectors;
 public class CestzamRequestService {
 
     @Inject
-    private CestzamClientConfig cestzamClientConfig;
+    CestzamClientConfig cestzamClientConfig;
     @Inject
-    private CestzamDebugService cestzamDebugService;
+    CestzamDebugService cestzamDebugService;
 
     private RequestConfig requestConfig = new RequestConfig();
 

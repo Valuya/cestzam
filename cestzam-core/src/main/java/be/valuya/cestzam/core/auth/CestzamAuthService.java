@@ -1,13 +1,12 @@
 package be.valuya.cestzam.core.auth;
 
 import be.valuya.cestzam.client.error.CestzamClientError;
-import be.valuya.cestzam.core.error.CestzamServerError;
 import be.valuya.cestzam.core.session.CestzamSession;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-import jakarta.annotation.PostConstruct;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -27,7 +26,7 @@ public class CestzamAuthService {
                 ));
     }
 
-    public CestzamSession processAuthSession(CestzamSession cestzamSession) throws CestzamServerError, CestzamClientError {
+    public CestzamSession processAuthSession(CestzamSession cestzamSession) throws CestzamClientError {
         AuthSession authSession = cestzamSession.getAuthSession();
         if (authSession == null) {
             throw new CestzamClientError("No session");
