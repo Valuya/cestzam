@@ -1,11 +1,11 @@
 package be.valuya.cestzam.ws.resource;
 
 import be.valuya.cestzam.api.service.myminfin.AuthenticatedMyminfinContext;
-import be.valuya.cestzam.api.service.myminfin.mandate.MandateActivationRequest;
-import be.valuya.cestzam.api.service.myminfin.mandate.MyMinfinMandate;
+import be.valuya.cestzam.api.model.myminfin.mandate.MandateActivationRequest;
+import be.valuya.cestzam.api.model.myminfin.mandate.MyMinfinMandate;
 import be.valuya.cestzam.api.service.myminfin.mandate.MyminfinMandateResource;
-import be.valuya.cestzam.api.service.myminfin.mandate.MyminfinMandateSearch;
-import be.valuya.cestzam.api.service.myminfin.mandate.MyminfinMandateType;
+import be.valuya.cestzam.api.model.myminfin.mandate.MyminfinMandateSearch;
+import be.valuya.cestzam.api.model.myminfin.mandate.MyminfinMandateType;
 import be.valuya.cestzam.api.util.ResultPage;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;

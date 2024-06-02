@@ -1,6 +1,6 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompany;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompany;
 import be.valuya.cestzam.client.myminfin.rest.ubo.Company;
 
 import javax.enterprise.context.ApplicationScoped;

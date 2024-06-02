@@ -1,7 +1,7 @@
 package be.valuya.cestzam.ws.resource;
 
 import be.valuya.cestzam.api.service.myminfin.AuthenticatedMyminfinContext;
-import be.valuya.cestzam.api.service.myminfin.user.MyminfinUser;
+import be.valuya.cestzam.api.model.myminfin.user.MyminfinUser;
 import be.valuya.cestzam.api.service.myminfin.user.MyminfinUserResource;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;

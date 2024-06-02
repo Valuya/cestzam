@@ -2,11 +2,11 @@ package be.valuya.cestzam.ws.resource;
 
 import be.valuya.cestzam.api.service.myminfin.AuthenticatedMyminfinContext;
 import be.valuya.cestzam.api.service.myminfin.ubo.MyminfinUboResource;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompany;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanyCompositionNode;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanySearch;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanySearchResult;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboRequestContext;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompany;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanyCompositionNode;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanySearch;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanySearchResult;
+import be.valuya.cestzam.api.myminfin.myminfin.ubo.UboRequestContext;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;
 import be.valuya.cestzam.client.myminfin.rest.MyminfinUboRestClientService;

@@ -1,6 +1,6 @@
 package be.valuya.cestzam.ws.resource;
 
-import be.valuya.cestzam.api.service.ServiceHealthCheckResponse;
+import be.valuya.cestzam.api.model.ServiceHealthCheckResponse;
 import be.valuya.cestzam.api.service.myminfin.MyminfinHealthResource;
 import be.valuya.cestzam.client.request.CestzamRequestService;
 import be.valuya.cestzam.ws.health.CestzamHealthService;

@@ -1,8 +1,8 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompany;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanySearch;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanySearchResult;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompany;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanySearch;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanySearchResult;
 import be.valuya.cestzam.client.myminfin.rest.ubo.CompaniesSearchRequest;
 import be.valuya.cestzam.client.myminfin.rest.ubo.CompaniesSearchResults;
 import be.valuya.cestzam.client.myminfin.rest.ubo.Company;

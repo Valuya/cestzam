@@ -1,13 +1,13 @@
 package be.valuya.cestzam.ws.resource;
 
 import be.valuya.cestzam.api.service.myminfin.AuthenticatedMyminfinContext;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocument;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentKey;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentProvider;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentsDownloadRequest;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentsProvidersSearch;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocument;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentKey;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentProvider;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentsDownloadRequest;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentsProvidersSearch;
 import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentsResource;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentsSearch;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentsSearch;
 import be.valuya.cestzam.api.util.ResultPage;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;

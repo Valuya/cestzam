@@ -1,9 +1,9 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocument;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentGroup;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentKey;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentProvider;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocument;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentGroup;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentKey;
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentProvider;
 import be.valuya.cestzam.client.myminfin.rest.documents.DocumentDescription;
 import be.valuya.cestzam.client.myminfin.rest.documents.DocumentKey;
 import be.valuya.cestzam.client.myminfin.rest.documents.DocumentProviderGroup;

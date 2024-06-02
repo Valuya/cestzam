@@ -1,6 +1,6 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.service.myminfin.mandate.MyMinfinMandate;
+import be.valuya.cestzam.api.model.myminfin.mandate.MyMinfinMandate;
 import be.valuya.cestzam.client.myminfin.rest.mandate.ApplicationMandate;
 import be.valuya.cestzam.client.myminfin.rest.mandate.Mandate;
 

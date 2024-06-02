@@ -17,7 +17,6 @@ public class EmailCodeSessionHandler implements CestzamAuthHandler {
     @Override
     public CestzamSession processAuthSession(CestzamSession cestzamSession) {
         EmailCodeSession authSession = (EmailCodeSession) cestzamSession.getAuthSession();
-        EmailCodeSessionStatus status = authSession.getStatus();
         return switch (authSession) {
             case EmailCodeSession.New newCodeSession -> handleNewSession(cestzamSession, newCodeSession);
             case EmailCodeSession.CodeRequest codeRequest -> handleCodeRequestSesssion(cestzamSession, codeRequest);

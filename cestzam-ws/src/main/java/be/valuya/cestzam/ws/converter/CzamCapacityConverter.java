@@ -1,6 +1,6 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.login.Capacity;
+import be.valuya.cestzam.api.model.Capacity;
 import be.valuya.cestzam.client.czam.CzamCapacity;
 
 import javax.enterprise.context.ApplicationScoped;

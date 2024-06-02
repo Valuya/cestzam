@@ -1,12 +1,9 @@
 package be.valuya.cestzam.ws.resource;
 
 import be.valuya.cestzam.api.service.myminfin.AuthenticatedMyminfinContext;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentProvider;
-import be.valuya.cestzam.api.service.myminfin.document.MyminfinDocumentsResource;
-import be.valuya.cestzam.api.service.myminfin.vatbalance.MyMininVatBalanceResource;
-import be.valuya.cestzam.api.service.myminfin.vatbalance.MyminfinCurrentVatBalance;
-import be.valuya.cestzam.api.service.myminfin.vatbalance.MyminfinVatBalanceSearch;
-import be.valuya.cestzam.api.util.ResultPage;
+import be.valuya.cestzam.api.myminfin.MyMininVatBalanceResource;
+import be.valuya.cestzam.api.model.myminfin.vatbalance.MyminfinCurrentVatBalance;
+import be.valuya.cestzam.api.myminfin.myminfin.vatbalance.MyminfinVatBalanceSearch;
 import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.client.myminfin.CestzamAuthenticatedMyminfinContext;
 import be.valuya.cestzam.client.myminfin.rest.MyminfinVatBalanceClientService;
@@ -15,7 +12,6 @@ import be.valuya.cestzam.client.myminfin.rest.vatbalance.CurrentVatBalance;
 import be.valuya.cestzam.client.request.CestzamRequestService;
 import be.valuya.cestzam.ws.converter.CestzamConverterService;
 import be.valuya.cestzam.ws.converter.MyminfinVatBalanceConverter;
-import be.valuya.cestzam.ws.converter.MymininDocumentConverter;
 import be.valuya.cestzam.ws.util.ConfigParam;
 
 import javax.enterprise.context.ApplicationScoped;
@@ -25,9 +21,7 @@ import javax.ws.rs.BeanParam;
 import javax.ws.rs.ServiceUnavailableException;
 import javax.ws.rs.core.Context;
 import java.io.IOException;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @ApplicationScoped
 public class MyMinfinVatBalanceController implements MyMininVatBalanceResource {

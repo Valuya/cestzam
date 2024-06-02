@@ -1,7 +1,7 @@
 package be.valuya.cestzam.ws.health;
 
-import be.valuya.cestzam.api.service.ServiceHealthCheck;
-import be.valuya.cestzam.api.service.ServiceHealthCheckResponse;
+import be.valuya.cestzam.api.model.ServiceHealthCheck;
+import be.valuya.cestzam.api.model.ServiceHealthCheckResponse;
 import be.valuya.cestzam.client.czam.CestzamAuthenticatedSamlResponse;
 import be.valuya.cestzam.client.czam.CestzamLoginContext;
 import be.valuya.cestzam.client.czam.CzamCapacity;

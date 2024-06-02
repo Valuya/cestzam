@@ -1,7 +1,7 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.service.myminfin.user.MyminfinUser;
-import be.valuya.cestzam.api.service.myminfin.user.MyminfinUserType;
+import be.valuya.cestzam.api.model.myminfin.user.MyminfinUser;
+import be.valuya.cestzam.api.model.myminfin.user.MyminfinUserType;
 import be.valuya.cestzam.client.myminfin.rest.UserData;
 
 import javax.enterprise.context.ApplicationScoped;

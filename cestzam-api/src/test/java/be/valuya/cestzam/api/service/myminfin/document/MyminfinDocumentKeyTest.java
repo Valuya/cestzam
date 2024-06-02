@@ -1,5 +1,6 @@
 package be.valuya.cestzam.api.service.myminfin.document;
 
+import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentKey;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

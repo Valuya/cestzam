@@ -1,7 +1,7 @@
 package be.valuya.cestzam.ws.resource;
 
 import be.valuya.cestzam.api.context.AuthenticatedCestzamContext;
-import be.valuya.cestzam.api.login.Capacity;
+import be.valuya.cestzam.api.model.Capacity;
 import be.valuya.cestzam.api.login.token.TokenCodeRequest;
 import be.valuya.cestzam.api.login.token.TokenCodesLoginRequest;
 import be.valuya.cestzam.api.login.token.TokenLoginRequest;

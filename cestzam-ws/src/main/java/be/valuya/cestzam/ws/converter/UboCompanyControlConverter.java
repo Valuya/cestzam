@@ -1,11 +1,11 @@
 package be.valuya.cestzam.ws.converter;
 
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanyBeneficiary;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanyControl;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCompanyControlType;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboCountry;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboDocument;
-import be.valuya.cestzam.api.service.myminfin.ubo.UboDocumentType;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanyBeneficiary;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanyControl;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCompanyControlType;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboCountry;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboDocument;
+import be.valuya.cestzam.api.model.myminfin.ubo.UboDocumentType;
 import be.valuya.cestzam.client.myminfin.rest.ubo.Beneficiary;
 import be.valuya.cestzam.client.myminfin.rest.ubo.CompanyControl;
 import be.valuya.cestzam.client.myminfin.rest.ubo.ControlType;
