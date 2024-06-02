@@ -14,12 +14,7 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         ItsmeAuthSession.Errored {
 
     public static final String ITSME = "ITSME";
-    @Getter
-    private final ItsmeAuthSessionStatus status;
 
-    protected ItsmeAuthSession(ItsmeAuthSessionStatus status) {
-        this.status = status;
-    }
 
     @Override
     public String getMethod() {
@@ -32,7 +27,6 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         private final String phoneNumber;
 
         public New(String phoneNumber) {
-            super(ItsmeAuthSessionStatus.NEW_SESSSION);
             this.phoneNumber = phoneNumber;
         }
     }
@@ -45,7 +39,6 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         private final Instant expireTime;
 
         public PokaYokaChallengeRequest(String pokaYokaImageUrl, Instant expireTime) {
-            super(ItsmeAuthSessionStatus.POKA_YOKA_CHALLENGE_REQUEST);
             this.pokaYokaImageUrl = pokaYokaImageUrl;
             this.expireTime = expireTime;
         }
@@ -56,16 +49,14 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         @Getter
         private final Instant expireTime;
 
-        public Authenticated(String pokaYokaImageUrl, Instant expireTime) {
-            super(ItsmeAuthSessionStatus.AUTHENTICATED);
+        public Authenticated(Instant expireTime) {
             this.expireTime = expireTime;
         }
     }
 
     public static final class Expired extends ItsmeAuthSession {
 
-        public Expired(String pokaYokaImageUrl) {
-            super(ItsmeAuthSessionStatus.EXPIRED);
+        public Expired() {
         }
     }
 
@@ -75,7 +66,6 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         private final String reason;
 
         public Errored(String reason) {
-            super(ItsmeAuthSessionStatus.ERRORED);
             this.reason = reason;
         }
     }

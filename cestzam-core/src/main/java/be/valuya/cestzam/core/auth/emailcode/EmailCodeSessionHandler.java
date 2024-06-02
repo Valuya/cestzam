@@ -18,12 +18,13 @@ public class EmailCodeSessionHandler implements CestzamAuthHandler {
     public CestzamSession processAuthSession(CestzamSession cestzamSession) {
         EmailCodeSession authSession = (EmailCodeSession) cestzamSession.getAuthSession();
         EmailCodeSessionStatus status = authSession.getStatus();
-        return switch (status) {
-            case NEW_SESSSION -> handleNewSession(cestzamSession, (EmailCodeSession.New) authSession);
-            case CODE_REQUEST -> handleCodeRequestSesssion(cestzamSession, (EmailCodeSession.CodeRequest) authSession);
-            case AUTHENTICATED -> cestzamSession;
-            case EXPIRED -> cestzamSession;
-            case ERRORED -> cestzamSession;
+        return switch (authSession) {
+            case EmailCodeSession.New newCodeSession -> handleNewSession(cestzamSession, newCodeSession);
+            case EmailCodeSession.CodeRequest codeRequest -> handleCodeRequestSesssion(cestzamSession, codeRequest);
+            case EmailCodeSession.CodeResponse codeResponse -> handleCodeResponseSesssion(cestzamSession, codeResponse);
+            case EmailCodeSession.Authenticated authenticated -> cestzamSession;
+            case EmailCodeSession.Errored errored -> cestzamSession;
+            case EmailCodeSession.Expired expired -> cestzamSession;
         };
     }
 
@@ -33,9 +34,11 @@ public class EmailCodeSessionHandler implements CestzamAuthHandler {
         String configuredRecipientEmail = authSession.getConfiguredRecipientEmail();
         CestzamCookies cookies = cestzamSession.getCookies();
 
-        // TODO submit username/password form & wait for mail at configuredRecipientEmail
+        // TODO submit username/password form
         EmailCodeSession.Errored updatedSession = new EmailCodeSession.Errored("Not implemented");
-        return new CestzamSession(cookies, updatedSession);
+        return cestzamSession.toBuilder()
+                .authSession(updatedSession)
+                .build();
     }
 
     private CestzamSession handleCodeRequestSesssion(CestzamSession cestzamSession, EmailCodeSession.CodeRequest authSession) {
@@ -43,6 +46,18 @@ public class EmailCodeSessionHandler implements CestzamAuthHandler {
 
         // TODO poll
         EmailCodeSession.Errored updatedSession = new EmailCodeSession.Errored("Not implemented");
-        return new CestzamSession(cookies, updatedSession);
+        return cestzamSession.toBuilder()
+                .authSession(updatedSession)
+                .build();
+    }
+
+    private CestzamSession handleCodeResponseSesssion(CestzamSession cestzamSession, EmailCodeSession.CodeResponse authSession) {
+        CestzamCookies cookies = cestzamSession.getCookies();
+
+        // TODO post code response
+        EmailCodeSession.Errored updatedSession = new EmailCodeSession.Errored("Not implemented");
+        return cestzamSession.toBuilder()
+                .authSession(updatedSession)
+                .build();
     }
 }

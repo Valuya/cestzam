@@ -17,14 +17,13 @@ public class ItsmeSessionHandler implements CestzamAuthHandler {
     @Override
     public CestzamSession processAuthSession(CestzamSession cestzamSession) {
         ItsmeAuthSession authSession = (ItsmeAuthSession) cestzamSession.getAuthSession();
-        ItsmeAuthSessionStatus status = authSession.getStatus();
-        return switch (status) {
-            case NEW_SESSSION -> handleNewSession(cestzamSession, (ItsmeAuthSession.New) authSession);
-            case POKA_YOKA_CHALLENGE_REQUEST ->
-                    handleCodeRequestSesssion(cestzamSession, (ItsmeAuthSession.PokaYokaChallengeRequest) authSession);
-            case AUTHENTICATED -> cestzamSession;
-            case EXPIRED -> cestzamSession;
-            case ERRORED -> cestzamSession;
+        return switch (authSession) {
+            case ItsmeAuthSession.New newSession -> handleNewSession(cestzamSession, newSession);
+            case ItsmeAuthSession.Authenticated authenticated -> cestzamSession;
+            case ItsmeAuthSession.Errored errored -> cestzamSession;
+            case ItsmeAuthSession.Expired expired -> cestzamSession;
+            case ItsmeAuthSession.PokaYokaChallengeRequest pokaYokaChallengeRequest ->
+                    handleCodeRequestSesssion(cestzamSession, pokaYokaChallengeRequest);
         };
     }
 
@@ -32,9 +31,11 @@ public class ItsmeSessionHandler implements CestzamAuthHandler {
         CestzamCookies cookies = cestzamSession.getCookies();
         String phoneNumber = authSession.getPhoneNumber();
 
-        // TODO submit username/password form & wait for mail at configuredRecipientEmail
+        // TODO submit phonenumber form
         ItsmeAuthSession.Errored updatedSession = new ItsmeAuthSession.Errored("Not implemented");
-        return new CestzamSession(cookies, updatedSession);
+        return cestzamSession.toBuilder()
+                .authSession(updatedSession)
+                .build();
     }
 
     private CestzamSession handleCodeRequestSesssion(CestzamSession cestzamSession, ItsmeAuthSession.PokaYokaChallengeRequest authSession) {
@@ -42,6 +43,8 @@ public class ItsmeSessionHandler implements CestzamAuthHandler {
 
         // TODO poll
         ItsmeAuthSession.Errored updatedSession = new ItsmeAuthSession.Errored("Not implemented");
-        return new CestzamSession(cookies, updatedSession);
+        return cestzamSession.toBuilder()
+                .authSession(updatedSession)
+                .build();
     }
 }

@@ -3,12 +3,14 @@ package be.valuya.cestzam.core.session;
 import be.valuya.cestzam.core.auth.AuthSession;
 import be.valuya.cestzam.core.service.ServiceProviderSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
+import lombok.Builder;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 
 @Getter
+@Builder(toBuilder = true)
 public class CestzamSession {
 
     @NotNull

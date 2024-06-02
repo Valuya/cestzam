@@ -15,12 +15,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         EmailCodeSession.Errored {
 
     public static final String EMAIL_CODE = "EMAIL_CODE";
-    @Getter
-    private final EmailCodeSessionStatus status;
-
-    protected EmailCodeSession(EmailCodeSessionStatus status) {
-        this.status = status;
-    }
 
     @Override
     public String getMethod() {
@@ -37,7 +31,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         private final String configuredRecipientEmail;
 
         public New(String username, String password, String configuredRecipientEmail) {
-            super(EmailCodeSessionStatus.NEW_SESSSION);
             this.username = username;
             this.password = password;
             this.configuredRecipientEmail = configuredRecipientEmail;
@@ -52,7 +45,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         private final String email;
 
         public CodeRequest(Instant expireTime, String email) {
-            super(EmailCodeSessionStatus.CODE_REQUEST);
             this.expireTime = expireTime;
             this.email = email;
         }
@@ -64,7 +56,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         private final String code;
 
         public CodeResponse(String code) {
-            super(EmailCodeSessionStatus.CODE_RESPONSE);
             this.code = code;
         }
     }
@@ -74,16 +65,14 @@ public abstract sealed class EmailCodeSession implements AuthSession
         @Getter
         private final Instant expireTime;
 
-        public Authenticated(String pokaYokaImageUrl, Instant expireTime) {
-            super(EmailCodeSessionStatus.AUTHENTICATED);
+        public Authenticated(Instant expireTime) {
             this.expireTime = expireTime;
         }
     }
 
     public static final class Expired extends EmailCodeSession {
 
-        public Expired(String pokaYokaImageUrl) {
-            super(EmailCodeSessionStatus.EXPIRED);
+        public Expired() {
         }
     }
 
@@ -93,7 +82,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         private final String reason;
 
         public Errored(String reason) {
-            super(EmailCodeSessionStatus.ERRORED);
             this.reason = reason;
         }
     }
