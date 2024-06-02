@@ -28,7 +28,7 @@
         </dependency>
         <dependency>
             <groupId>be.valuya.cestzam</groupId>
-            <artifactId>cestzam-client</artifactId>
+            <artifactId>cestzam-core</artifactId>
         </dependency>
         <dependency>
             <groupId>jakarta.enterprise</groupId>

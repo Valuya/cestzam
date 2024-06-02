@@ -75,7 +75,7 @@
 
             <dependency>
                 <groupId>be.valuya.cestzam</groupId>
-                <artifactId>cestzam-client</artifactId>
+                <artifactId>cestzam-core</artifactId>
                 <version>${project.version}</version>
                 <scope>compile</scope>
             </dependency>

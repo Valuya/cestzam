@@ -71,7 +71,7 @@
         <!-- Contains some usefil constants -->
         <dependency>
             <groupId>be.valuya.cestzam</groupId>
-            <artifactId>cestzam-client</artifactId>
+            <artifactId>cestzam-core</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
