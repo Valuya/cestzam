@@ -2,7 +2,7 @@ package be.valuya.cestzam.health;
 
 import be.valuya.cestzam.api.model.ServiceHealthCheck;
 import be.valuya.cestzam.api.model.ServiceHealthCheckResponse;
-import be.valuya.cestzam.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.auth.CzamCitizenInfo;
 import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
 import be.valuya.cestzam.core.service.myminfin.rest.MyminfinCustomerRestClientService;

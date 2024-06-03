@@ -17,6 +17,7 @@ public class CestzamSession {
 
     @NotNull
     private final String id;
+
     @NotNull
     private final CestzamCookies cookies;
     @NotNull
@@ -24,6 +25,7 @@ public class CestzamSession {
     @NotNull
     private final Instant expireTIme;
 
+    private final String alibabauthId;
     private final CzamCitizenInfo czamCitizenInfo;
     private final AuthSession authSession;
     private final ServiceProviderSession serviceProviderSession;

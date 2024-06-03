@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client.request;
+package be.valuya.cestzam.core.client.request;
 
 import lombok.Data;
 

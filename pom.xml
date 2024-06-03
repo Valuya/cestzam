@@ -16,6 +16,7 @@
         <module>cestzam-api</module>
         <module>cestzam-core</module>
         <module>cestzam-ws</module>
+        <module>alibabauth-client</module>
     </modules>
 
     <distributionManagement>
@@ -81,6 +82,12 @@
             <dependency>
                 <groupId>be.valuya.cestzam</groupId>
                 <artifactId>cestzam-api</artifactId>
+                <version>${project.version}</version>
+                <scope>compile</scope>
+            </dependency>
+            <dependency>
+                <groupId>be.valuya.cestzam</groupId>
+                <artifactId>alibabauth-client</artifactId>
                 <version>${project.version}</version>
                 <scope>compile</scope>
             </dependency>

@@ -1,0 +1,166 @@
+---
+openapi: 3.0.3
+info:
+  title: alibabauth API
+  version: 1.0-SNAPSHOT
+paths:
+  /auth/sesssion/{sessionUuid}/email/result:
+    put:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: sessionUuid
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SimpleHttpCookie"
+  /auth/sesssion/{sessionUuid}/itsme/result:
+    get:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: sessionUuid
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SimpleHttpCookie"
+  /auth/site/{site}/app/{username}/{password}:
+    get:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: password
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: site
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/AlibabauthSite"
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+  /auth/site/{site}/email/{username}/{password}:
+    get:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: password
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: site
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/AlibabauthSite"
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+  /auth/site/{site}/itsme/{phoneNumber}:
+    get:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: phoneNumber
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: site
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/AlibabauthSite"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItsmePreLoginFeedback"
+components:
+  schemas:
+    AlibabauthSite:
+      enum:
+        - MYPENSION
+        - MYMINFIN
+        - EBOX
+      type: string
+    ItsmePreLoginFeedback:
+      type: object
+      properties:
+        sessionUuid:
+          type: string
+        pokaYoke:
+          $ref: "#/components/schemas/PokaYoke"
+    PokaYoke:
+      type: object
+      properties:
+        id:
+          type: string
+        imageUri:
+          format: uri
+          type: string
+    SimpleHttpCookie:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+        domain:
+          type: string
+        path:
+          type: string
+        httpOnly:
+          type: boolean
+        secure:
+          type: boolean
+        version:
+          format: int32
+          type: integer

@@ -9,8 +9,8 @@ import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentsProvidersS
 import be.valuya.cestzam.api.model.myminfin.document.MyminfinDocumentsSearch;
 import be.valuya.cestzam.api.myminfin.MyminfinDocumentsResource;
 import be.valuya.cestzam.api.util.ResultPage;
-import be.valuya.cestzam.client.error.CestzamClientError;
-import be.valuya.cestzam.client.request.CestzamRequestService;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.request.CestzamRequestService;
 import be.valuya.cestzam.core.service.myminfin.rest.MyminfinDocumentsRestClientService;
 import be.valuya.cestzam.core.service.myminfin.rest.documents.DocumentKey;
 import be.valuya.cestzam.core.service.myminfin.rest.documents.DocumentProvidersResponse;

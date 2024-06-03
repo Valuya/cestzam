@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client;
+package be.valuya.cestzam.core.client;
 
 public interface CestzamClientConfig {
 

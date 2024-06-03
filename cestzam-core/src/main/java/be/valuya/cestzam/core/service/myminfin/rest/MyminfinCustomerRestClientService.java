@@ -1,10 +1,10 @@
 package be.valuya.cestzam.core.service.myminfin.rest;
 
-import be.valuya.cestzam.client.CestzamClientService;
-import be.valuya.cestzam.client.debug.CestzamDebugService;
-import be.valuya.cestzam.client.error.CestzamClientError;
-import be.valuya.cestzam.client.request.CestzamRequestService;
-import be.valuya.cestzam.client.response.CestzamResponseService;
+import be.valuya.cestzam.core.client.CestzamClientService;
+import be.valuya.cestzam.core.client.debug.CestzamDebugService;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.request.CestzamRequestService;
+import be.valuya.cestzam.core.client.response.CestzamResponseService;
 import be.valuya.cestzam.core.auth.CzamCitizenInfo;
 import be.valuya.cestzam.core.service.myminfin.rest.mandate.ApplicationMandate;
 import be.valuya.cestzam.core.session.CestzamSession;

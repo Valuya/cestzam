@@ -1,6 +1,6 @@
-package be.valuya.cestzam.client.response;
+package be.valuya.cestzam.core.client.response;
 
-import be.valuya.cestzam.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.json.Json;

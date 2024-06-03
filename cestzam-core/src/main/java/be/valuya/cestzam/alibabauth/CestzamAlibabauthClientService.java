@@ -1,0 +1,108 @@
+package be.valuya.cestzam.alibabauth;
+
+import be.valuya.alibabauth.ApiClient;
+import be.valuya.alibabauth.ApiException;
+import be.valuya.alibabauth.client.AuthResourceApi;
+import be.valuya.cestzam.core.auth.itsme.ItsmeAuthSession;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
+import be.valuya.cestzam.core.service.ServiceProviderSession;
+import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
+import be.valuya.cestzam.core.session.CestzamSession;
+import be.valuya.cestzam.core.session.cookie.CestzamCookies;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import org.openapitools.client.model.AlibabauthSite;
+import org.openapitools.client.model.ItsmePreLoginFeedback;
+import org.openapitools.client.model.PokaYoke;
+import org.openapitools.client.model.SimpleHttpCookie;
+
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.Map;
+
+@ApplicationScoped
+public class CestzamAlibabauthClientService {
+
+    @Inject
+    CestzamAlibabauthClientConfig clientConfig;
+
+    private ApiClient client;
+    private AuthResourceApi authResourceApi;
+    private final Map<String, AlibabauthSite> sitesMappings = Map.of(
+            MyminfinServiceProvider.MYMINFIN, AlibabauthSite.MYMINFIN
+    );
+
+    @PostConstruct
+
+    public void init() {
+        client = new ApiClient();
+        client.setBasePath(clientConfig.uri());
+        authResourceApi = new AuthResourceApi(client);
+    }
+
+    public CestzamSession startItsmeFlow(CestzamSession cestzamSession, String phoneNumber) throws CestzamClientError {
+        ServiceProviderSession serviceProviderSession = cestzamSession.getServiceProviderSession();
+        if (serviceProviderSession == null) {
+            throw new CestzamClientError("No service session");
+        }
+        AlibabauthSite site = getSite(serviceProviderSession);
+        try {
+            ItsmePreLoginFeedback itsmePreLoginFeedback = authResourceApi.authSiteSiteItsmePhoneNumberGet(phoneNumber, site);
+            PokaYoke pokaYoke = itsmePreLoginFeedback.getPokaYoke();
+            String sessionUuid = itsmePreLoginFeedback.getSessionUuid();
+            Instant expireTime = Instant.now().plus(3, ChronoUnit.MINUTES);
+
+            ItsmeAuthSession.PokaYokaChallengeRequest udpatedSessoin = new ItsmeAuthSession.PokaYokaChallengeRequest(pokaYoke.getImageUri().toASCIIString(), expireTime);
+
+            return cestzamSession.toBuilder()
+                    .alibabauthId(sessionUuid)
+                    .authSession(udpatedSessoin)
+                    .build();
+        } catch (ApiException e) {
+            ItsmeAuthSession.Errored erroredSession = new ItsmeAuthSession.Errored(e.getCode() + " " + e.getMessage());
+            return cestzamSession.toBuilder()
+                    .authSession(erroredSession)
+                    .build();
+        }
+    }
+
+    public CestzamSession waitItsmeFlowCompletion(CestzamSession cestzamSession) throws CestzamClientError {
+        ServiceProviderSession serviceProviderSession = cestzamSession.getServiceProviderSession();
+        if (serviceProviderSession == null) {
+            throw new CestzamClientError("No service session");
+        }
+
+        String alibabauthId = cestzamSession.getAlibabauthId();
+        try {
+            List<SimpleHttpCookie> udpatedCookies = authResourceApi.authSesssionSessionUuidItsmeResultGet(alibabauthId);
+            Instant expireTime = Instant.now().plus(30, ChronoUnit.MINUTES);
+            ItsmeAuthSession.Authenticated udpatedSessoin = new ItsmeAuthSession.Authenticated(expireTime);
+
+            List<be.valuya.cestzam.core.session.cookie.SimpleHttpCookie> updatedCOokieList = udpatedCookies.stream()
+                    .map(otherCookie -> new be.valuya.cestzam.core.session.cookie.SimpleHttpCookie(
+                            otherCookie.getName(), otherCookie.getValue(),
+                            otherCookie.getDomain(), otherCookie.getPath(),
+                            otherCookie.getHttpOnly(), otherCookie.getSecure(),
+                            otherCookie.getVersion()
+                    ))
+                    .toList();
+
+            return cestzamSession.toBuilder()
+                    .authSession(udpatedSessoin)
+                    .cookies(new CestzamCookies(updatedCOokieList))
+                    .build();
+        } catch (ApiException e) {
+            ItsmeAuthSession.Errored erroredSession = new ItsmeAuthSession.Errored(e.getCode() + " " + e.getMessage());
+            return cestzamSession.toBuilder()
+                    .authSession(erroredSession)
+                    .build();
+        }
+    }
+
+    private AlibabauthSite getSite(ServiceProviderSession serviceProviderSession) {
+        return AlibabauthSite.MYPENSION;
+//        return AlibabauthSite.valueOf(serviceProviderSession.getIdentifier());
+    }
+}

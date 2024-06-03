@@ -1,10 +1,11 @@
 package be.valuya.cestzam.core;
 
-import be.valuya.cestzam.client.error.CestzamClientError;
 import be.valuya.cestzam.core.auth.CestzamAuthService;
 import be.valuya.cestzam.core.auth.emailcode.EmailCodeSession;
 import be.valuya.cestzam.core.auth.itsme.ItsmeAuthSession;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.error.CestzamServerError;
+import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
 import be.valuya.cestzam.core.service.myminfin.MyminfinSession;
 import be.valuya.cestzam.core.service.myminfin.MyminfinSessionStatus;
 import be.valuya.cestzam.core.session.CestzamSession;
@@ -23,6 +24,9 @@ public class LoginMyMinfinTest {
 
     @Inject
     SessionStore sessionStore;
+    @Inject
+    MyminfinServiceProvider myminfinServiceProvider;
+
 
     @Inject
     CestzamAuthService authService;
@@ -44,6 +48,7 @@ public class LoginMyMinfinTest {
     @Disabled
     public void testItsmeAuth() throws CestzamServerError, CestzamClientError, InterruptedException {
         CestzamSession cestzamSession = sessionStore.createSession(Locale.FRANCE);
+        cestzamSession = myminfinServiceProvider.initSession(cestzamSession);
 
         Assertions.assertNotNull(cestzamSession.getCookies());
         Assertions.assertEquals(Locale.FRANCE, cestzamSession.getLocale());
@@ -116,6 +121,7 @@ public class LoginMyMinfinTest {
     @Disabled
     public void testEmailCodeAuth() throws CestzamServerError, CestzamClientError, InterruptedException {
         CestzamSession cestzamSession = sessionStore.createSession(Locale.FRANCE);
+        cestzamSession = myminfinServiceProvider.initSession(cestzamSession);
 
         Assertions.assertNotNull(cestzamSession.getCookies());
         Assertions.assertEquals(Locale.FRANCE, cestzamSession.getLocale());

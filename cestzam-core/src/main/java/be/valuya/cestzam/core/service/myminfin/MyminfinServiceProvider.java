@@ -1,6 +1,6 @@
 package be.valuya.cestzam.core.service.myminfin;
 
-import be.valuya.cestzam.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.service.CestzamServiceProvider;
 import be.valuya.cestzam.core.service.myminfin.rest.MyminfinRestClientService;
 import be.valuya.cestzam.core.service.myminfin.rest.UserData;
@@ -8,6 +8,7 @@ import be.valuya.cestzam.core.session.CestzamSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import org.openapitools.client.model.AlibabauthSite;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -15,7 +16,7 @@ import java.util.Optional;
 @ApplicationScoped
 public class MyminfinServiceProvider implements CestzamServiceProvider {
 
-    public static final String MYMINFIN = "MYMINFIN";
+    public static final String MYMINFIN = AlibabauthSite.MYMINFIN.name();
 
     @Inject
     MyminfinRestClientService restClientService;

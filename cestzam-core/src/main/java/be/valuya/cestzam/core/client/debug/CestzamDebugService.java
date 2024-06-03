@@ -1,6 +1,6 @@
-package be.valuya.cestzam.client.debug;
+package be.valuya.cestzam.core.client.debug;
 
-import be.valuya.cestzam.client.CestzamClientConfig;
+import be.valuya.cestzam.core.client.CestzamClientConfig;
 import io.opentracing.Scope;
 import io.opentracing.Span;
 import io.opentracing.Tracer;

@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client.debug;
+package be.valuya.cestzam.core.client.debug;
 
 import java.net.http.HttpResponse;
 import java.nio.ByteBuffer;

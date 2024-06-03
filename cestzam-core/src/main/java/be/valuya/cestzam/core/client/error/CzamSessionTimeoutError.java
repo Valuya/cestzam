@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client.error;
+package be.valuya.cestzam.core.client.error;
 
 public class CzamSessionTimeoutError extends CestzamClientError {
     public CzamSessionTimeoutError() {

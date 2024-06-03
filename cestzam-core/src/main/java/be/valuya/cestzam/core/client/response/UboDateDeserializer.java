@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client.response;
+package be.valuya.cestzam.core.client.response;
 
 import jakarta.json.bind.serializer.DeserializationContext;
 import jakarta.json.bind.serializer.JsonbDeserializer;

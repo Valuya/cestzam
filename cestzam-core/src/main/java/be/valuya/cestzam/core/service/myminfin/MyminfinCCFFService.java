@@ -1,10 +1,10 @@
 package be.valuya.cestzam.core.service.myminfin;
 
-import be.valuya.cestzam.client.CestzamClientService;
-import be.valuya.cestzam.client.debug.CestzamDebugService;
-import be.valuya.cestzam.client.error.CestzamClientError;
-import be.valuya.cestzam.client.request.CestzamRequestService;
-import be.valuya.cestzam.client.response.CestzamResponseService;
+import be.valuya.cestzam.core.client.CestzamClientService;
+import be.valuya.cestzam.core.client.debug.CestzamDebugService;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.request.CestzamRequestService;
+import be.valuya.cestzam.core.client.response.CestzamResponseService;
 import be.valuya.cestzam.core.auth.AuthSession;
 import be.valuya.cestzam.core.session.CestzamSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
@@ -17,7 +17,6 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @ApplicationScoped
 public class MyminfinCCFFService {

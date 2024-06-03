@@ -3,7 +3,7 @@ package be.valuya.cestzam.myminfin;
 import be.valuya.cestzam.api.model.myminfin.session.CestzmMyminfinSession;
 import be.valuya.cestzam.api.model.myminfin.session.MyminfinCapacityInit;
 import be.valuya.cestzam.api.myminfin.MyminfinSessionResource;
-import be.valuya.cestzam.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.converter.CestzamSessionConverter;
 import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
 import be.valuya.cestzam.core.session.CestzamSession;

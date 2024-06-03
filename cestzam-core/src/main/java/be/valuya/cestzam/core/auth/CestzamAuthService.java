@@ -1,6 +1,6 @@
 package be.valuya.cestzam.core.auth;
 
-import be.valuya.cestzam.client.error.CestzamClientError;
+import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.session.CestzamSession;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -27,6 +27,11 @@ public class CestzamAuthService {
     }
 
     public CestzamSession processAuthSession(CestzamSession cestzamSession) throws CestzamClientError {
+        return processAuthSession(cestzamSession, true);
+    }
+
+    public CestzamSession processAuthSession(CestzamSession cestzamSession,
+                                             boolean block) throws CestzamClientError {
         AuthSession authSession = cestzamSession.getAuthSession();
         if (authSession == null) {
             throw new CestzamClientError("No session");
@@ -37,7 +42,7 @@ public class CestzamAuthService {
             throw new CestzamClientError("No provider for auth method %s".formatted(authMethod));
         }
 
-        CestzamSession updatedSession = authHandler.processAuthSession(cestzamSession);
+        CestzamSession updatedSession = authHandler.processAuthSession(cestzamSession, block);
         return updatedSession;
     }
 

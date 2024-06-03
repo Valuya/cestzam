@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client.response;
+package be.valuya.cestzam.core.client.response;
 
 import javax.xml.namespace.NamespaceContext;
 import java.util.Iterator;

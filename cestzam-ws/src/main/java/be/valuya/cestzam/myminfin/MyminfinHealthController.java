@@ -1,10 +1,9 @@
 package be.valuya.cestzam.myminfin;
 
-import be.valuya.cestzam.CestzamWsSessionService;
 import be.valuya.cestzam.ConfigParam;
 import be.valuya.cestzam.api.model.ServiceHealthCheckResponse;
 import be.valuya.cestzam.api.myminfin.MyminfinHealthResource;
-import be.valuya.cestzam.client.request.CestzamRequestService;
+import be.valuya.cestzam.core.client.request.CestzamRequestService;
 import be.valuya.cestzam.health.CestzamHealthService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;

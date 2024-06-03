@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client;
+package be.valuya.cestzam.core.client;
 
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import be.valuya.cestzam.core.session.cookie.SimpleHttpCookie;

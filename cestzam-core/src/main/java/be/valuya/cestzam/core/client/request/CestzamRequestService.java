@@ -1,7 +1,7 @@
-package be.valuya.cestzam.client.request;
+package be.valuya.cestzam.core.client.request;
 
-import be.valuya.cestzam.client.CestzamClientConfig;
-import be.valuya.cestzam.client.debug.CestzamDebugService;
+import be.valuya.cestzam.core.client.CestzamClientConfig;
+import be.valuya.cestzam.core.client.debug.CestzamDebugService;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;

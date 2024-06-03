@@ -1,6 +1,6 @@
 package be.valuya.cestzam.core.service.myminfin.rest.ubo;
 
-import be.valuya.cestzam.client.response.UboDateDeserializer;
+import be.valuya.cestzam.core.client.response.UboDateDeserializer;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -1,4 +1,4 @@
-package be.valuya.cestzam.client;
+package be.valuya.cestzam.core.client;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
