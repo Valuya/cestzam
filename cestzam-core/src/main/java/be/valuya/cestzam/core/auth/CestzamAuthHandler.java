@@ -4,7 +4,8 @@ import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.session.CestzamSession;
 
 public interface CestzamAuthHandler {
-    String getMethod();
+
+    Class<? extends AuthSession> getSessionType();
 
     CestzamSession processAuthSession(CestzamSession cestzamSession, boolean block) throws CestzamClientError;
 

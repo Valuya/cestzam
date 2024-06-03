@@ -15,13 +15,13 @@ public class CestzamAuthService {
 
     @Inject
     Instance<CestzamAuthHandler> authHandlers;
-    private Map<String, CestzamAuthHandler> handlersMap;
+    private Map<Class<? extends AuthSession>, CestzamAuthHandler> handlersMap;
 
     @PostConstruct
     public void init() {
         handlersMap = authHandlers.stream()
                 .collect(Collectors.toMap(
-                        CestzamAuthHandler::getMethod,
+                        CestzamAuthHandler::getSessionType,
                         session -> session
                 ));
     }
@@ -36,10 +36,9 @@ public class CestzamAuthService {
         if (authSession == null) {
             throw new CestzamClientError("No session");
         }
-        String authMethod = authSession.getMethod();
-        CestzamAuthHandler authHandler = handlersMap.get(authMethod);
+        CestzamAuthHandler authHandler = handlersMap.get(authSession.getClass());
         if (authHandler == null) {
-            throw new CestzamClientError("No provider for auth method %s".formatted(authMethod));
+            throw new CestzamClientError("No provider for auth session type %s".formatted(authSession.getClass()));
         }
 
         CestzamSession updatedSession = authHandler.processAuthSession(cestzamSession, block);

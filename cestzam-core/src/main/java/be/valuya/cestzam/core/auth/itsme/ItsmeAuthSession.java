@@ -13,13 +13,6 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         ItsmeAuthSession.Expired,
         ItsmeAuthSession.Errored {
 
-    public static final String ITSME = "ITSME";
-
-
-    @Override
-    public String getMethod() {
-        return ITSME;
-    }
 
     public static final class New extends ItsmeAuthSession {
 

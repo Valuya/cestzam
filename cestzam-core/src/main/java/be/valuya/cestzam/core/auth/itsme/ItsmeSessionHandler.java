@@ -1,6 +1,7 @@
 package be.valuya.cestzam.core.auth.itsme;
 
 import be.valuya.cestzam.alibabauth.CestzamAlibabauthClientService;
+import be.valuya.cestzam.core.auth.AuthSession;
 import be.valuya.cestzam.core.auth.CestzamAuthHandler;
 import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.session.CestzamSession;
@@ -15,8 +16,8 @@ public class ItsmeSessionHandler implements CestzamAuthHandler {
     CestzamAlibabauthClientService alibabauthClientService;
 
     @Override
-    public String getMethod() {
-        return ItsmeAuthSession.ITSME;
+    public Class<? extends AuthSession> getSessionType() {
+        return ItsmeAuthSession.class;
     }
 
     @Override

@@ -14,13 +14,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         EmailCodeSession.Expired,
         EmailCodeSession.Errored {
 
-    public static final String EMAIL_CODE = "EMAIL_CODE";
-
-    @Override
-    public String getMethod() {
-        return EMAIL_CODE;
-    }
-
     public static final class New extends EmailCodeSession {
 
         @Getter
