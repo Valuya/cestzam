@@ -9,6 +9,9 @@ import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
+import java.util.Map;
+import java.util.Optional;
+
 @ApplicationScoped
 public class ItsmeSessionHandler implements CestzamAuthHandler {
 
@@ -21,36 +24,37 @@ public class ItsmeSessionHandler implements CestzamAuthHandler {
     }
 
     @Override
-    public CestzamSession processAuthSession(CestzamSession cestzamSession, boolean block) throws CestzamClientError {
-        ItsmeAuthSession authSession = (ItsmeAuthSession) cestzamSession.getAuthSession();
+    public CestzamSession processAuthSession(CestzamSession cestzamSession, Map<String, String> parameters) throws CestzamClientError {
+        ItsmeAuthSession authSession = cestzamSession.getTypedAuthSession(ItsmeAuthSession.class);
         return switch (authSession) {
-            case ItsmeAuthSession.New newSession -> handleNewSession(cestzamSession, newSession);
-            case ItsmeAuthSession.Authenticated authenticated -> cestzamSession;
-            case ItsmeAuthSession.Errored errored -> cestzamSession;
-            case ItsmeAuthSession.Expired expired -> cestzamSession;
+            case ItsmeAuthSession.New newSession -> handleNewSession(cestzamSession, newSession, parameters);
             case ItsmeAuthSession.PokaYokaChallengeRequest pokaYokaChallengeRequest ->
-                    handleCodeRequestSesssion(cestzamSession, pokaYokaChallengeRequest, block);
+                    handleCodeRequestSesssion(cestzamSession, pokaYokaChallengeRequest, parameters);
+            case ItsmeAuthSession.Errored errored -> cestzamSession;
         };
     }
 
-    private CestzamSession handleNewSession(CestzamSession cestzamSession, ItsmeAuthSession.New authSession) throws CestzamClientError {
-        String phoneNumber = authSession.getPhoneNumber();
+    private CestzamSession handleNewSession(CestzamSession cestzamSession, ItsmeAuthSession.New authSession, Map<String, String> parameters) throws CestzamClientError {
+        String phoneNumber = parameters.get(ItsmeAuthSession.New.PARAM_PHONE_NUMBER);
 
         CestzamSession updatedSession = alibabauthClientService.startItsmeFlow(cestzamSession, phoneNumber);
         return updatedSession;
     }
 
-    private CestzamSession handleCodeRequestSesssion(CestzamSession cestzamSession, ItsmeAuthSession.PokaYokaChallengeRequest authSession, boolean block) throws CestzamClientError {
+    private CestzamSession handleCodeRequestSesssion(CestzamSession cestzamSession, ItsmeAuthSession.PokaYokaChallengeRequest authSession,
+                                                     Map<String, String> parameters) throws CestzamClientError {
         CestzamCookies cookies = cestzamSession.getCookies();
+        String waitCompletionValue = parameters.get(ItsmeAuthSession.PokaYokaChallengeRequest.PARAM_WAIT_COMPLETION);
+        boolean waitCompletion = Optional.ofNullable(waitCompletionValue).map(Boolean::parseBoolean).orElse(false);
 
-        if (!block) {
+        if (waitCompletion) {
+            return alibabauthClientService.waitItsmeFlowCompletion(cestzamSession);
+        } else {
             // TODO polling
             ItsmeAuthSession.Errored updatedSession = new ItsmeAuthSession.Errored("Not implemented");
             return cestzamSession.toBuilder()
                     .authSession(updatedSession)
                     .build();
         }
-
-        return alibabauthClientService.waitItsmeFlowCompletion(cestzamSession);
     }
 }

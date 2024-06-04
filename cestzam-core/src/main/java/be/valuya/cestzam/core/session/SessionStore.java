@@ -1,5 +1,6 @@
 package be.valuya.cestzam.core.session;
 
+import be.valuya.cestzam.core.auth.csam.CsamAuthSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -44,6 +45,7 @@ public class SessionStore {
                 .cookies(cookies)
                 .locale(locale)
                 .expireTIme(Instant.now().plus(DEFAULT_SESSION_TIMEOUT))
+                .authSession(new CsamAuthSession.New())
                 .build();
         return session;
     }

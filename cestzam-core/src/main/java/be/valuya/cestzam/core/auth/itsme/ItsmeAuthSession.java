@@ -9,22 +9,20 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         permits
         ItsmeAuthSession.New,
         ItsmeAuthSession.PokaYokaChallengeRequest,
-        ItsmeAuthSession.Authenticated,
-        ItsmeAuthSession.Expired,
         ItsmeAuthSession.Errored {
 
 
     public static final class New extends ItsmeAuthSession {
 
-        @Getter
-        private final String phoneNumber;
+        public final static String PARAM_PHONE_NUMBER = "phone-number";
 
-        public New(String phoneNumber) {
-            this.phoneNumber = phoneNumber;
+        public New() {
         }
     }
 
     public static final class PokaYokaChallengeRequest extends ItsmeAuthSession {
+
+        public static final String PARAM_WAIT_COMPLETION = "wait-completion";
 
         @Getter
         private final String pokaYokaImageUrl;
@@ -34,22 +32,6 @@ public abstract sealed class ItsmeAuthSession implements AuthSession
         public PokaYokaChallengeRequest(String pokaYokaImageUrl, Instant expireTime) {
             this.pokaYokaImageUrl = pokaYokaImageUrl;
             this.expireTime = expireTime;
-        }
-    }
-
-    public static final class Authenticated extends ItsmeAuthSession {
-
-        @Getter
-        private final Instant expireTime;
-
-        public Authenticated(Instant expireTime) {
-            this.expireTime = expireTime;
-        }
-    }
-
-    public static final class Expired extends ItsmeAuthSession {
-
-        public Expired() {
         }
     }
 

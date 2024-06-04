@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 public class CestzamClientService {
 
     @Inject
-    private CestzamClientConfig cestzamClientConfig;
+    CestzamClientConfig cestzamClientConfig;
 
     public HttpClient createFollowRedirectClient(CestzamCookies cookies) {
         HttpClient.Builder cestzamClientBuilder = createCestzamClientBuilder(cookies);

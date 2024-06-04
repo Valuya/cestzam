@@ -3,25 +3,25 @@ package be.valuya.cestzam.alibabauth;
 import be.valuya.alibabauth.ApiClient;
 import be.valuya.alibabauth.ApiException;
 import be.valuya.alibabauth.client.AuthResourceApi;
+import be.valuya.cestzam.core.auth.csam.CsamAuthSession;
 import be.valuya.cestzam.core.auth.emailcode.EmailCodeSession;
 import be.valuya.cestzam.core.auth.itsme.ItsmeAuthSession;
 import be.valuya.cestzam.core.client.error.CestzamClientError;
+import be.valuya.cestzam.core.error.CestzamServerError;
 import be.valuya.cestzam.core.service.ServiceProviderSession;
-import be.valuya.cestzam.core.service.myminfin.MyminfinServiceProvider;
 import be.valuya.cestzam.core.session.CestzamSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.openapitools.client.model.AlibabauthSite;
-import org.openapitools.client.model.ItsmePreLoginFeedback;
 import org.openapitools.client.model.PokaYoke;
 import org.openapitools.client.model.SimpleHttpCookie;
+import org.openapitools.client.model.StepResultPokaYoke;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
-import java.util.Map;
 
 @ApplicationScoped
 public class CestzamAlibabauthClientService {
@@ -31,9 +31,6 @@ public class CestzamAlibabauthClientService {
 
     private ApiClient client;
     private AuthResourceApi authResourceApi;
-    private final Map<String, AlibabauthSite> sitesMappings = Map.of(
-            MyminfinServiceProvider.MYMINFIN, AlibabauthSite.MYMINFIN
-    );
 
     @PostConstruct
 
@@ -50,9 +47,9 @@ public class CestzamAlibabauthClientService {
         }
         AlibabauthSite site = getSite(serviceProviderSession);
         try {
-            ItsmePreLoginFeedback itsmePreLoginFeedback = authResourceApi.authSiteSiteItsmePhoneNumberGet(phoneNumber, site);
-            PokaYoke pokaYoke = itsmePreLoginFeedback.getPokaYoke();
-            String sessionUuid = itsmePreLoginFeedback.getSessionUuid();
+            StepResultPokaYoke stepResultPokaYoke = authResourceApi.authSiteSiteItsmePhoneNumberGet(phoneNumber, site);
+            PokaYoke pokaYoke = stepResultPokaYoke.getResult();
+            String sessionUuid = stepResultPokaYoke.getSessionId();
             Instant expireTime = Instant.now().plus(3, ChronoUnit.MINUTES);
 
             ItsmeAuthSession.PokaYokaChallengeRequest udpatedSessoin = new ItsmeAuthSession.PokaYokaChallengeRequest(pokaYoke.getImageUri().toASCIIString(), expireTime);
@@ -77,9 +74,9 @@ public class CestzamAlibabauthClientService {
 
         String alibabauthId = cestzamSession.getAlibabauthId();
         try {
-            List<SimpleHttpCookie> udpatedCookies = authResourceApi.authSesssionSessionUuidItsmeResultGet(alibabauthId);
+            List<SimpleHttpCookie> udpatedCookies = authResourceApi.authSesssionSessionIdItsmeResultGet(alibabauthId);
             Instant expireTime = Instant.now().plus(30, ChronoUnit.MINUTES);
-            ItsmeAuthSession.Authenticated udpatedSessoin = new ItsmeAuthSession.Authenticated(expireTime);
+            CsamAuthSession.Authenticated udpatedSessoin = new CsamAuthSession.Authenticated(expireTime);
 
             List<be.valuya.cestzam.core.session.cookie.SimpleHttpCookie> updatedCOokieList = udpatedCookies.stream()
                     .map(otherCookie -> new be.valuya.cestzam.core.session.cookie.SimpleHttpCookie(
@@ -135,9 +132,9 @@ public class CestzamAlibabauthClientService {
 
         String alibabauthId = cestzamSession.getAlibabauthId();
         try {
-            List<SimpleHttpCookie> udpatedCookies = authResourceApi.authSesssionSessionUuidEmailResultPut(alibabauthId, code);
+            List<SimpleHttpCookie> udpatedCookies = authResourceApi.authSesssionSessionIdEmailResultPut(alibabauthId, code);
             Instant expireTime = Instant.now().plus(30, ChronoUnit.MINUTES);
-            EmailCodeSession.Authenticated udpatedSessoin = new EmailCodeSession.Authenticated(expireTime);
+            CsamAuthSession.Authenticated udpatedSessoin = new CsamAuthSession.Authenticated(expireTime);
 
             List<be.valuya.cestzam.core.session.cookie.SimpleHttpCookie> updatedCOokieList = udpatedCookies.stream()
                     .map(otherCookie -> new be.valuya.cestzam.core.session.cookie.SimpleHttpCookie(
@@ -160,8 +157,16 @@ public class CestzamAlibabauthClientService {
         }
     }
 
+    public CestzamSession waitEmailFlowCompletion(CestzamSession cestzamSession) throws CestzamClientError {
+        ServiceProviderSession serviceProviderSession = cestzamSession.getServiceProviderSession();
+        if (serviceProviderSession == null) {
+            throw new CestzamClientError("No service session");
+        }
+        throw new CestzamServerError("No implemented");
+    }
+
     private AlibabauthSite getSite(ServiceProviderSession serviceProviderSession) {
-        return AlibabauthSite.MYPENSION;
-//        return AlibabauthSite.valueOf(serviceProviderSession.getIdentifier());
+//        return AlibabauthSite.MYPENSION;
+        return AlibabauthSite.valueOf(serviceProviderSession.getAlibabauthSiteName());
     }
 }

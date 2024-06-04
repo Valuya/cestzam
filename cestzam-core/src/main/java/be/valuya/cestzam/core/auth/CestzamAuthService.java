@@ -1,6 +1,8 @@
 package be.valuya.cestzam.core.auth;
 
+import be.valuya.cestzam.core.auth.csam.CsamAuthSession;
 import be.valuya.cestzam.core.client.error.CestzamClientError;
+import be.valuya.cestzam.core.service.CestzamServiceProviderService;
 import be.valuya.cestzam.core.session.CestzamSession;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -17,6 +19,9 @@ public class CestzamAuthService {
     Instance<CestzamAuthHandler> authHandlers;
     private Map<Class<? extends AuthSession>, CestzamAuthHandler> handlersMap;
 
+    @Inject
+    CestzamServiceProviderService serviceProviderService;
+
     @PostConstruct
     public void init() {
         handlersMap = authHandlers.stream()
@@ -26,23 +31,27 @@ public class CestzamAuthService {
                 ));
     }
 
-    public CestzamSession processAuthSession(CestzamSession cestzamSession) throws CestzamClientError {
-        return processAuthSession(cestzamSession, true);
-    }
-
     public CestzamSession processAuthSession(CestzamSession cestzamSession,
-                                             boolean block) throws CestzamClientError {
+                                             Map<String, String> parameters) throws CestzamClientError {
         AuthSession authSession = cestzamSession.getAuthSession();
         if (authSession == null) {
             throw new CestzamClientError("No session");
         }
-        CestzamAuthHandler authHandler = handlersMap.get(authSession.getClass());
-        if (authHandler == null) {
-            throw new CestzamClientError("No provider for auth session type %s".formatted(authSession.getClass()));
+        Class<? extends AuthSession> authSessionType = handlersMap.keySet().stream()
+                .filter(sessionType -> sessionType.isAssignableFrom(authSession.getClass()))
+                .findAny()
+                .orElseThrow(() -> new CestzamClientError("No provider for auth session type %s".formatted(authSession.getClass())));
+
+        CestzamAuthHandler authHandler = handlersMap.get(authSessionType);
+        CestzamSession updatedSession = authHandler.processAuthSession(cestzamSession, parameters);
+        AuthSession updatedAuthSession = updatedSession.getAuthSession();
+
+        if (updatedAuthSession instanceof CsamAuthSession.Authenticated authenticated) {
+            return serviceProviderService.processAuthSessionCompletion(updatedSession);
+        } else {
+            return updatedSession;
         }
 
-        CestzamSession updatedSession = authHandler.processAuthSession(cestzamSession, block);
-        return updatedSession;
     }
 
 }

@@ -1,11 +1,11 @@
 package be.valuya.cestzam.core.service.myminfin;
 
+import be.valuya.cestzam.core.auth.AuthSession;
 import be.valuya.cestzam.core.client.CestzamClientService;
 import be.valuya.cestzam.core.client.debug.CestzamDebugService;
 import be.valuya.cestzam.core.client.error.CestzamClientError;
 import be.valuya.cestzam.core.client.request.CestzamRequestService;
 import be.valuya.cestzam.core.client.response.CestzamResponseService;
-import be.valuya.cestzam.core.auth.AuthSession;
 import be.valuya.cestzam.core.session.CestzamSession;
 import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -15,6 +15,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpResponse;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
@@ -35,9 +36,10 @@ public class MyminfinCCFFService {
     CestzamResponseService cestzamResponseService;
 
     public CestzamSession handleCCFF(CestzamSession cestzamSession,
-                                                         Optional<String> requestedVatNumberOptional) throws CestzamClientError {
+                                     Optional<String> requestedVatNumberOptional) throws CestzamClientError {
         String debugTag = cestzamDebugService.createFlowDebugTag("myminfin", "completeLogin", "CCFF");
         CestzamCookies cookies = cestzamSession.getCookies();
+        Locale locale = cestzamSession.getLocale();
         HttpClient client = cestzamClientService.createNoRedirectClient(cookies);
 
         HttpResponse<String> loginResponse = cestzamRequestService.getHtml(debugTag, client, MYMINFIN_ORIGIN);
@@ -65,8 +67,9 @@ public class MyminfinCCFFService {
         cestzamResponseService.assertSuccessStatusCode(ccffResponse);
 
         CestzamCookies updatedCookies = cestzamClientService.extractCookies(client);
-        return cestzamSession.<AuthSession, MyminfinSession>builder()
+        return cestzamSession.<AuthSession, MyminfinServiceProviderSession>builder()
                 .cookies(updatedCookies)
+                .serviceProviderSession(new MyminfinServiceProviderSession.Authenticated(locale))
                 .build();
     }
 

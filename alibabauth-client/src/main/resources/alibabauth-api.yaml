@@ -4,12 +4,12 @@ info:
   title: alibabauth API
   version: 1.0-SNAPSHOT
 paths:
-  /auth/sesssion/{sessionUuid}/email/result:
+  /auth/sesssion/{sessionId}/email/result:
     put:
       tags:
         - Auth Resource
       parameters:
-        - name: sessionUuid
+        - name: sessionId
           in: path
           required: true
           schema:
@@ -28,12 +28,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/SimpleHttpCookie"
-  /auth/sesssion/{sessionUuid}/itsme/result:
+  /auth/sesssion/{sessionId}/itsme/result:
     get:
       tags:
         - Auth Resource
       parameters:
-        - name: sessionUuid
+        - name: sessionId
           in: path
           required: true
           schema:
@@ -43,6 +43,47 @@ paths:
           description: OK
           content:
             application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SimpleHttpCookie"
+  /auth/site/MYMINFIN/sesssion/{sessionId}/company:
+    put:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/StepResultListString"
+  /auth/site/MYMINFIN/sesssion/{sessionId}/company/{vatNumber}:
+    put:
+      tags:
+        - Auth Resource
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: vatNumber
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
               schema:
                 type: array
                 items:
@@ -122,7 +163,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ItsmePreLoginFeedback"
+                $ref: "#/components/schemas/StepResultPokaYoke"
 components:
   schemas:
     AlibabauthSite:
@@ -131,13 +172,6 @@ components:
         - MYMINFIN
         - EBOX
       type: string
-    ItsmePreLoginFeedback:
-      type: object
-      properties:
-        sessionUuid:
-          type: string
-        pokaYoke:
-          $ref: "#/components/schemas/PokaYoke"
     PokaYoke:
       type: object
       properties:
@@ -164,3 +198,19 @@ components:
         version:
           format: int32
           type: integer
+    StepResultListString:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        result:
+          type: array
+          items:
+            type: string
+    StepResultPokaYoke:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        result:
+          $ref: "#/components/schemas/PokaYoke"

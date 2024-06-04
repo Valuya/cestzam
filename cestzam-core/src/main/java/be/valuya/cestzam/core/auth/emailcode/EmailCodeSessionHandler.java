@@ -10,6 +10,9 @@ import be.valuya.cestzam.core.session.cookie.CestzamCookies;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
+import java.util.Map;
+import java.util.Optional;
+
 @ApplicationScoped
 public class EmailCodeSessionHandler implements CestzamAuthHandler {
 
@@ -22,22 +25,19 @@ public class EmailCodeSessionHandler implements CestzamAuthHandler {
     }
 
     @Override
-    public CestzamSession processAuthSession(CestzamSession cestzamSession, boolean block) throws CestzamClientError {
+    public CestzamSession processAuthSession(CestzamSession cestzamSession, Map<String, String> parameters) throws CestzamClientError {
         EmailCodeSession authSession = (EmailCodeSession) cestzamSession.getAuthSession();
         return switch (authSession) {
-            case EmailCodeSession.New newCodeSession -> handleNewSession(cestzamSession, newCodeSession);
+            case EmailCodeSession.New newCodeSession -> handleNewSession(cestzamSession, newCodeSession, parameters);
             case EmailCodeSession.CodeRequest codeRequest ->
-                    handleCodeRequestSesssion(cestzamSession, codeRequest, block);
-            case EmailCodeSession.CodeResponse codeResponse -> handleCodeResponseSesssion(cestzamSession, codeResponse);
-            case EmailCodeSession.Authenticated authenticated -> cestzamSession;
+                    handleCodeRequestSesssion(cestzamSession, codeRequest, parameters);
             case EmailCodeSession.Errored errored -> cestzamSession;
-            case EmailCodeSession.Expired expired -> cestzamSession;
         };
     }
 
-    private CestzamSession handleNewSession(CestzamSession cestzamSession, EmailCodeSession.New authSession) throws CestzamClientError {
-        String username = authSession.getUsername();
-        String password = authSession.getPassword();
+    private CestzamSession handleNewSession(CestzamSession cestzamSession, EmailCodeSession.New authSession, Map<String, String> parameters) throws CestzamClientError {
+        String username = parameters.get(EmailCodeSession.New.PARAM_USERNAME);
+        String password = parameters.get(EmailCodeSession.New.PARAM_PASSWORD);
         String configuredRecipientEmail = authSession.getConfiguredRecipientEmail();
         CestzamCookies cookies = cestzamSession.getCookies();
 
@@ -45,29 +45,26 @@ public class EmailCodeSessionHandler implements CestzamAuthHandler {
         return updatedSession;
     }
 
-    private CestzamSession handleCodeRequestSesssion(CestzamSession cestzamSession, EmailCodeSession.CodeRequest codeRequest, boolean block) {
+    private CestzamSession handleCodeRequestSesssion(CestzamSession cestzamSession, EmailCodeSession.CodeRequest codeRequest,
+                                                     Map<String, String> parameters) throws CestzamClientError {
         CestzamCookies cookies = cestzamSession.getCookies();
+        String waitCompletionValue = parameters.get(EmailCodeSession.CodeRequest.PARAM_WAIT_COMPLETION);
+        boolean waitCompletion = Optional.ofNullable(waitCompletionValue).map(Boolean::parseBoolean).orElse(false);
 
-        if (!block) {
-            // TODO polling
+        String code = parameters.get(EmailCodeSession.CodeRequest.PARAM_CODE);
+
+        if (code != null) {
+            CestzamSession updatedSession = alibabauthClientService.submitEmailFlowCode(cestzamSession, code);
+            return updatedSession;
+        }
+
+        if (waitCompletion) {
+            return alibabauthClientService.waitEmailFlowCompletion(cestzamSession);
+        } else {
             ItsmeAuthSession.Errored updatedSession = new ItsmeAuthSession.Errored("Polling not implemented");
             return cestzamSession.toBuilder()
                     .authSession(updatedSession)
                     .build();
         }
-
-        // TODO blocking call
-        EmailCodeSession.Errored updatedSession = new EmailCodeSession.Errored("Not implemented");
-        return cestzamSession.toBuilder()
-                .authSession(updatedSession)
-                .build();
-    }
-
-    private CestzamSession handleCodeResponseSesssion(CestzamSession cestzamSession, EmailCodeSession.CodeResponse authSession) throws CestzamClientError {
-        CestzamCookies cookies = cestzamSession.getCookies();
-        String code = authSession.getCode();
-
-        CestzamSession udpatedSession = alibabauthClientService.submitEmailFlowCode(cestzamSession, code);
-        return udpatedSession;
     }
 }

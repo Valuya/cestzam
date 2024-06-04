@@ -9,28 +9,25 @@ public abstract sealed class EmailCodeSession implements AuthSession
         permits
         EmailCodeSession.New,
         EmailCodeSession.CodeRequest,
-        EmailCodeSession.CodeResponse,
-        EmailCodeSession.Authenticated,
-        EmailCodeSession.Expired,
         EmailCodeSession.Errored {
 
     public static final class New extends EmailCodeSession {
 
-        @Getter
-        private final String username;
-        @Getter
-        private final String password;
+        public static final String PARAM_USERNAME = "username";
+        public static final String PARAM_PASSWORD = "password";
+
         @Getter
         private final String configuredRecipientEmail;
 
-        public New(String username, String password, String configuredRecipientEmail) {
-            this.username = username;
-            this.password = password;
+        public New(String configuredRecipientEmail) {
             this.configuredRecipientEmail = configuredRecipientEmail;
         }
     }
 
     public static final class CodeRequest extends EmailCodeSession {
+
+        public static final String PARAM_WAIT_COMPLETION = "wait-completion";
+        public static final String PARAM_CODE = "otp-code";
 
         @Getter
         private final Instant expireTime;
@@ -40,32 +37,6 @@ public abstract sealed class EmailCodeSession implements AuthSession
         public CodeRequest(Instant expireTime, String email) {
             this.expireTime = expireTime;
             this.email = email;
-        }
-    }
-
-    public static final class CodeResponse extends EmailCodeSession {
-
-        @Getter
-        private final String code;
-
-        public CodeResponse(String code) {
-            this.code = code;
-        }
-    }
-
-    public static final class Authenticated extends EmailCodeSession {
-
-        @Getter
-        private final Instant expireTime;
-
-        public Authenticated(Instant expireTime) {
-            this.expireTime = expireTime;
-        }
-    }
-
-    public static final class Expired extends EmailCodeSession {
-
-        public Expired() {
         }
     }
 
